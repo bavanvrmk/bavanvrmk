@@ -2,37 +2,36 @@ name: Update Skyline City
 
 on:
   schedule:
-    # Runs every Sunday at 00:00 UTC
-    - cron: '0 0 * * 0'
-  workflow_dispatch: # Allows manual trigger from the GitHub Actions tab
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/skyline.yml
+      - scripts/skyline.py
 
 permissions:
   contents: write
 
+concurrency:
+  group: skyline
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-
-      - name: Set up Go
-        uses: actions/setup-go@v5
-        with:
-          go-version: 'stable'
-
-      - name: Generate Skyline SVG
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Build and validate the contribution skyline
+        run: python3 scripts/skyline.py
+      - name: Publish changed skyline
         run: |
-          go run github.com/pinkpixel-dev/skyline@latest -theme synthwave -svg skyline.svg bavanvrmk
-
-      - name: Commit and Push if changed
-        run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add skyline.svg
-          if git diff --staged --quiet; then
-            echo "No changes in skyline.svg"
-          else
-            git commit -m "chore(skyline): update contribution city [skip ci]"
-            git push
+          if git diff --cached --quiet; then
+            echo "Skyline is current"
+            exit 0
           fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: refresh contribution skyline"
+          git push

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 320" width="1120" height="320" role="img" aria-labelledby="title">
+<title id="title">Bavan Vijaya Raja M K — Embedded systems, robotics and applied AI</title>
+<defs>
+  <linearGradient id="sky" x2="0" y2="1">
+    <stop stop-color="#0e102b"/><stop offset=".58" stop-color="#42217c"/><stop offset="1" stop-color="#ff508f"/>
+  </linearGradient>
+  <linearGradient id="sun" x2="0" y2="1">
+    <stop stop-color="#fff196"/><stop offset=".4" stop-color="#ff9372"/><stop offset="1" stop-color="#ff32ae"/>
+  </linearGradient>
+  <linearGradient id="night">
+    <stop stop-color="#0b0b23"/><stop offset=".36" stop-color="#100e2b"/><stop offset=".75" stop-color="#130d2e" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="glow"><stop stop-color="#ff6b66"/><stop offset="1" stop-color="#ff359a" stop-opacity="0"/></radialGradient>
+  <clipPath id="disc"><circle cx="868" cy="165" r="113"/></clipPath>
+  <pattern id="stars" width="157" height="94" patternUnits="userSpaceOnUse">
+    <path d="M9 35h2v2H9zM89 14h2v2h-2zM49 63h1v1h-1zM136 80h2v2h-2z" fill="#dfcfff"/>
+  </pattern>
+  <path id="spark" d="M0-8L1-1 8 0 1 1 0 8-1 1-8 0-1-1Z" fill="#fff"/>
+</defs>
+<path fill="url(#sky)" d="M0 0h1120v320H0z"/>
+<path fill="url(#stars)" d="M0 0h1120v220H0z"/>
+<circle cx="868" cy="172" r="211" fill="url(#glow)"/>
+<g clip-path="url(#disc)" fill="url(#sun)">
+  <path d="M750 50h236v76H750zM750 128h236v14H750zM750 145h236v13H750zM750 162h236v12H750zM750 179h236v11H750zM750 196h236v9H750zM750 213h236v7H750zM750 230h236v5H750z"/>
+</g>
+<use href="#spark" x="698" y="57"/><use href="#spark" x="1042" y="98"/><use href="#spark" x="637" y="102"/>
+<path d="M442 236L631 143 676 171 718 149 811 217 858 201 898 219 1019 144 1051 167 1120 128V250H442Z" fill="#502581" stroke="#fc80ce" stroke-width="2"/>
+<path d="M420 236L613 168 650 181 679 165 824 236H909L1010 184 1049 196 1120 155V320H0V236Z" fill="#100d30"/>
+<path d="M679 165L711 200 694 194 735 223M613 168L619 195 650 181M1120 155L1070 216 1082 195M1010 184L983 213 1049 196" fill="#39216e"/>
+<g fill="none" stroke="#9250f4" opacity=".85">
+  <path d="M0 236H1120M0 240H1120M0 247H1120M0 258H1120M0 275H1120M0 302H1120"/>
+  <path d="M868 236L110 320M868 236L320 320M868 236L500 320M868 236L640 320M868 236L760 320M868 236V320M868 236L976 320M868 236L1096 320M868 236L1236 320M868 236L1416 320M868 236L1626 320"/>
+</g>
+<path d="M795 236H944" stroke="#ff95bc" stroke-width="3"/>
+<path fill="url(#night)" d="M0 0h1120v320H0z"/>
+<g font-family="Consolas,monospace" font-size="18" fill="#71f9e2">
+  <text x="53" y="74" letter-spacing="2">@bavanvrmk</text>
+  <text x="50" y="154" font-family="Arial,sans-serif" font-size="55" font-weight="700" letter-spacing="-1.8" fill="#fff8ff">Bavan Vijaya Raja M K</text>
+  <text x="53" y="201" font-family="Arial,sans-serif" font-size="25" fill="#e2d6ff">Embedded systems · Robotics · Applied AI</text>
+  <path d="M53 256h68v-19h29v19h41v-19h29v19h84" fill="none" stroke="#71f9e2" stroke-width="3"/>
+  <circle cx="304" cy="256" r="4"/>
+</g>
+</svg>
