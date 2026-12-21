@@ -62,7 +62,7 @@ function resetCamera() {
   image.style.transform = '';
 }
 hero.addEventListener('pointermove', event => {
-  if (!fine.matches || motion.matches || event.pointerType !== 'mouse') return;
+  if (hero.querySelector('canvas') || !fine.matches || motion.matches || event.pointerType !== 'mouse') return;
   const offset = 1 - 2 * event.clientX / innerWidth;
   image.style.transform = 'scale(1.018) translateX(' + offset * .75 + '%)';
 });
@@ -77,195 +77,481 @@ document.addEventListener('keydown', event => {
 });
 
 // Swarm Rebuild
-// Original page-specific choreography; no code imported from the browser extension.
 (() => {
-  'use strict';
-  const $ = s => document.querySelector(s);
+  const $ = selector => document.querySelector(selector);
   const layer = $('#swarm-layer'), controls = $('.swarm-controls');
   const status = $('#swarm-status'), replay = $('#replay'), skip = $('#skip');
-  const tourButton = $('#tour'), speedButton = $('#speed'), progress = $('.build-progress');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const palette = ['#ff8fce','#b8a0ff','#8be0c5','#ffd18c','#8acbff','#f7a199'];
-  const names = ['Layout','Typography','Hardware','Architecture','Pixels','Detail'];
+  const tourButton = $('#tour'), speedButton = $('#speed'), percent = $('#percent');
+  const toggle = $('#swarm-toggle'), panel = $('#swarm-panel');
+  const palette = [
+    ['Layout','#ff98cf','#ba8dff'], ['Typography','#bea1ff','#78ddff'],
+    ['Hardware','#80f7ce','#65bdff'], ['Architecture','#ffda87','#ff957e'],
+    ['Pixels','#81ccff','#a897ff'], ['Detail','#ff9c92','#ff84cf']
+  ];
+  const intro = 420;
   let jobs = [], agents = [], frame = 0, running = false, tour = false, speed = 1;
-  let last = 0, clock = 0, completed = 0, intro = 700, lastStatus = '';
-  const point = {x:innerWidth/2,y:innerHeight/2};
-  const ease = t => 1-Math.pow(1-t,3);
-  function announce(text) { if (text !== lastStatus) { status.textContent=text; lastStatus=text; } }
+  let last = 0, clock = 0, completed = 0, art, measuring = false;
+  let tourTarget = null;
+  const clamp = n => Math.min(1,Math.max(0,n));
+  const smooth = n => n*n*(3-2*n);
+  const move = (x,y) => 'translate3d('+x+'px,'+y+'px,0)';
+  function announce(text) {
+    if (status.textContent !== text) status.textContent = text;
+  }
+  function progress(fraction) {
+    const value = Math.floor(fraction*100) + '%';
+    if (percent.textContent === value) return;
+    controls.style.setProperty('--progress',fraction);
+    percent.textContent = value;
+  }
+  function setTour(enabled) {
+    tour = enabled;
+    tourTarget = null;
+    tourButton.setAttribute('aria-pressed',String(tour));
+  }
   function restore(job) {
-    job.elements.forEach((el,i)=>{el.style.opacity=job.original[i].opacity;el.style.clipPath=job.original[i].clip;});
-    job.texts?.forEach(({node,host})=>host.replaceWith(node));
+    if (job.kind === 'paint') return;
+    job.el.style.opacity = '';
+    job.el.style.clipPath = '';
+    job.texts?.forEach(({node,host}) => host.replaceWith(node));
     job.texts = null;
+    job.chars = null;
   }
   function finish() {
-    cancelAnimationFrame(frame); frame=0; running=false;
-    jobs.forEach(restore); jobs=[]; agents=[]; layer.replaceChildren();
+    cancelAnimationFrame(frame);
+    frame = 0;
+    running = false;
+    jobs.forEach(restore);
+    jobs = [];
+    agents = [];
+    layer.replaceChildren();
+    art?.canvas.remove();
+    art = null;
+    document.querySelectorAll('.city-mask').forEach(el => el.remove());
     document.body.classList.remove('swarm-active');
-    document.querySelectorAll('.city-mask').forEach(el=>el.remove());
-    skip.hidden=true; replay.hidden=false; tour=false;
-    tourButton.setAttribute('aria-pressed','false');
-    progress.style.width='100%'; announce(reduced.matches?'Reduced motion':'Live · explore');
+    skip.hidden = true;
+    replay.hidden = false;
+    controls.hidden = motion.matches;
+    setTour(false);
+    progress(1);
+    announce('Build complete');
   }
-  function makeJob(elements,kind,duration) {
-    const job={elements,kind,duration,state:'pending',original:elements.map(el=>({opacity:el.style.opacity,clip:el.style.clipPath}))};
-    if(kind!=='skyline')elements.forEach(el=>el.style.opacity='0');
-    jobs.push(job);
+
+  // The image stays at native CSS resolution. A small opaque canvas covers
+  // the unfinished area, so erasing a cell exposes the actual responsive art.
+  function createArt() {
+    resetCamera();
+    const canvas = document.createElement('canvas');
+    canvas.setAttribute('aria-hidden','true');
+    const columns = 33, rows = 18, cell = 8;
+    canvas.width = columns*cell;
+    canvas.height = rows*cell;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    ctx.fillStyle = '#07091a';
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    const edge = innerWidth <= 800 ? 0 : .32;
+    canvas.style.left = edge*100+'%';
+    canvas.style.width = (1-edge)*100+'%';
+    $('.scene').append(canvas);
+    art = {canvas,ctx,remaining:6,ready:image.complete};
+    if (!art.ready) {
+      const onReady = () => {
+        if (art?.canvas !== canvas) return;
+        art.ready = true;
+        wake();
+      };
+      image.addEventListener('load',onReady,{once:true});
+      image.addEventListener('error',onReady,{once:true});
+    }
+    // Each route crosses three bands of three patches. Odd patch dimensions
+    // keep consecutive cells adjacent, including at the turns between bands.
+    for (const part of [1,3,5,0,4,2]) {
+      const path = [];
+      for (let band=0;band<3;band++) {
+        for (const [patch,left,width] of [[0,0,3],[1,3,5],[2,8,3]]) {
+          for (let k=0;k<width*3;k++) {
+            const vertical = (part+band+patch)%2;
+            const line = Math.floor(k/(vertical ? 3 : width));
+            const dx = vertical ? line : line%2 ? width-1-k%width : k%width;
+            const dy = vertical ? (line%2 ? 2-k%3 : k%3) : line;
+            const col = left+dx;
+            const row = band*3+(patch%2 ? 2-dy : dy);
+            const x = part%3*11+((band+part)%2 ? 10-col : col);
+            const y = part<3 ? row : rows/2-1-row;
+            path.push({x:x*cell,y:y*cell});
+          }
+        }
+      }
+      jobs.push({el:canvas,kind:'paint',duration:3850+part*68,path,painted:0});
+    }
+  }
+  function paint(job,agent,p,r) {
+    const {path} = job;
+    const phase = p===1 ? path.length : clamp((p-.07)/.93)*path.length;
+    const index = Math.min(path.length-1,Math.floor(phase));
+    const tile = path[index];
+    const next = path[index+1] || tile;
+    // Fill every missed cell even when a frame is delayed or playback is sped up.
+    while (job.painted < Math.floor(phase)) {
+      const item = path[job.painted++];
+      art.ctx.clearRect(item.x,item.y,8,8);
+    }
+    const t = phase-index;
+    if (phase>0 && phase<path.length) {
+      const {ctx} = art;
+      ctx.clearRect(tile.x,tile.y,8,8);
+      ctx.fillStyle = agent.color+'33';
+      ctx.fillRect(tile.x,tile.y,8,8);
+      // Leave a few unpainted pixels at the brush's leading edge.
+      ctx.fillStyle = '#07091a';
+      for (let n=Math.floor(t*16);n<16;n++) {
+        const pos = (n*7+index)%16;
+        ctx.fillRect(tile.x+2*(pos%4),tile.y+2*Math.floor(pos/4),2,2);
+      }
+    }
+    // Round each corner with a quadratic arc between edge midpoints.
+    const prev = path[index-1] || tile;
+    const curve = key => tile[key]+4 + (prev[key]-tile[key])*(1-t)**2/2 +
+      (next[key]-tile[key])*t*t/2;
+    const x = r.left + curve('x')*r.width/art.canvas.width;
+    const y = r.top + curve('y')*r.height/art.canvas.height;
+    return {x,y};
+  }
+
+  function addJob(el,kind,duration) {
+    jobs.push({el,kind,duration});
+    if (kind !== 'skyline') el.style.opacity = '0';
   }
   function prepareText(job) {
-    const el=job.elements[0];
-    const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
-    const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
-    job.texts=[];job.chars=[];
-    nodes.filter(node=>node.textContent.trim()).forEach(node=>{
-      const host=document.createElement('span');
-      for(const char of node.textContent){const span=document.createElement('span');span.textContent=char;span.style.opacity='0';span.className='typing-char';span.setAttribute('aria-hidden','true');host.append(span);job.chars.push(span);}
-      node.replaceWith(host);const accessible=document.createElement('span');accessible.className='sr-only';accessible.append(node);host.append(accessible);job.texts.push({node,host});
-    });
-    el.style.opacity=job.original[0].opacity;
+    const walker = document.createTreeWalker(job.el,NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    job.texts = [];
+    job.chars = [];
+    job.visible = 0;
+    for (const node of nodes) {
+      if (!node.textContent.trim()) continue;
+      const host = document.createElement('span');
+      const visible = document.createElement('span');
+      visible.setAttribute('aria-hidden','true');
+      for (const char of node.textContent) {
+        const span = document.createElement('span');
+        span.textContent = char;
+        span.style.opacity = '0';
+        span.className = 'typing-char';
+        visible.append(span);
+        job.chars.push(span);
+      }
+      const accessible = document.createElement('span');
+      accessible.className = 'sr-only';
+      node.replaceWith(host);
+      accessible.append(node);
+      host.append(visible,accessible);
+      job.texts.push({node,host});
+    }
+    job.el.style.opacity = '1';
   }
-  function spawn(i) {
-    const cursor=document.createElement('div');cursor.className='cursor';cursor.style.setProperty('--cursor',palette[i]);
-    cursor.innerHTML='<svg viewBox="0 0 20 25"><path d="M2 1 L18 16 L10 16 L6 23 Z" fill="currentColor" stroke="#100d19" stroke-width="1.5"/></svg><span>'+names[i]+'</span>';
-    const box=document.createElement('div');box.className='build-outline';box.hidden=true;box.style.setProperty('--cursor',palette[i]);
-    const label=document.createElement('span');label.className='measurement';box.append(label);
-    const gx=document.createElement('div'),gy=document.createElement('div');gx.className='guide-x';gy.className='guide-y';
-    [gx,gy].forEach(el=>{el.style.setProperty('--cursor',palette[i]);el.hidden=true;});
-    layer.append(cursor,box,gx,gy);
-    return {cursor,box,label,gx,gy,x:innerWidth/2,y:innerHeight/2,job:null};
-  }
-  function bounds(job){return job.elements[0].getBoundingClientRect();}
-  function eligible(job){
-    if(job.state!=='pending')return false;
-    const r=bounds(job);
-    return r.top<innerHeight-30&&r.bottom>0;
-  }
-  function start() {
-    finish();if(reduced.matches)return;
-    running=true;clock=0;last=performance.now();completed=0;progress.style.width='0%';
-    replay.hidden=true;skip.hidden=false;document.body.classList.add('swarm-active');
-    const rulers=document.createElement('div');rulers.innerHTML='<div class="ruler-top"></div><div class="ruler-left"></div>';layer.append(rulers);
-    // Keep hidden project descriptions out of the queue until opened.
-    const text = 'h1,h2,summary h3,summary .mono,.intro p,.intro a,.bio p,.heading a,.credits';
-    document.querySelectorAll(text).forEach(el=>makeJob([el],'text',Math.min(2200,650+el.textContent.length*12)));
-    document.querySelectorAll('.location,summary img,figcaption').forEach(el=>makeJob([el],'box',980));
-    makeJob([$('.scene')],'box',2300);
 
-    // Reveal the daily SVG in vertical strips without importing external markup.
+  function spawn([name,color,end],i) {
+    function item(type) {
+      const el = document.createElement('div');
+      el.className = type;
+      el.style.setProperty('--cursor',color);
+      el.hidden = type !== 'cursor';
+      layer.append(el);
+      return el;
+    }
+    const cursor = item('cursor');
+    const id = 'edge-'+i;
+    cursor.innerHTML = `<svg viewBox="0 0 26 32" aria-hidden="true">
+      <defs><linearGradient id="${id}" x1="0" y1="0" x2=".92" y2="1">
+        <stop stop-color="#fff"/><stop offset=".32" stop-color="${color}"/><stop offset="1" stop-color="${end}"/>
+      </linearGradient></defs>
+      <path d="M2 2v24l6.4-6.1 4.4 10 5.1-2.25-4.35-9.8H23Z" fill="#080a12" stroke="url(#${id})" stroke-width="2.3" stroke-linejoin="round"/>
+    </svg><span>${name}</span>`;
+    const box = item('build-outline');
+    const label = document.createElement('span');
+    label.className = 'measurement';
+    box.append(label);
+    const angle = i*Math.PI/3;
+    return {cursor,box,label,color,gx:item('guide-x'),gy:item('guide-y'),
+      x:innerWidth/2+Math.cos(angle)*24, y:innerHeight/2+Math.sin(angle)*24};
+  }
+
+  // Cache document coordinates. Scroll frames only need a viewport offset.
+  function measure() {
+    for (const job of jobs) {
+      if (job.done) continue;
+      const r = job.el.getBoundingClientRect();
+      job.rect = {left:r.left,top:r.top+scrollY,width:r.width,height:r.height};
+      if (job.chars) job.carets = job.chars.map(char => {
+        const c = char.getBoundingClientRect();
+        return {x:c.right,y:c.bottom+scrollY};
+      });
+    }
+    measuring = false;
+  }
+  function eligible(job) {
+    if (job.done || job.assigned) return false;
+    if (job.kind==='paint' && !art.ready) return false;
+    const r = job.rect;
+    return r.top < scrollY+innerHeight-30 && r.top+r.height > scrollY;
+  }
+
+  function start() {
+    finish();
+    if (motion.matches) return;
+    clock = completed = 0;
+    running = true;
+    progress(0);
+    replay.hidden = true;
+    skip.hidden = false;
+    document.body.classList.add('swarm-active');
+    layer.innerHTML = '<div class="ruler-top"></div><div class="ruler-left"></div>';
+    const text = el => addJob(el,'text',Math.min(2300,660+el.textContent.length*14));
+    // The first three cursors paint while the others set the headline and copy.
+    createArt();
+    const later = jobs.splice(3);
+    text($('h1'));
+    text($('.intro p'));
+    addJob($('.location'),'box',780);
+    document.querySelectorAll('.intro a').forEach(text);
+    jobs.push(...later);
+    document.querySelectorAll('h2,summary h3,summary .mono,.bio p,.heading a,.credits,summary img,figcaption')
+      .forEach(el => el.matches('img,figcaption') ? addJob(el,'box',820) : text(el));
     const city = $('figure > a');
     const strips = 27;
-    for(let i=0;i<strips;i++){
+    for (let i=0;i<strips;i++) {
       const mask = document.createElement('span');
       mask.className = 'city-mask';
       mask.setAttribute('aria-hidden','true');
       mask.style.left = i*100/strips+'%';
       mask.style.right = (strips-i-1)*100/strips+'%';
       city.append(mask);
-      makeJob([mask],'skyline',950);
+      addJob(mask,'skyline',880);
     }
-    jobs.sort((a,b)=>bounds(a).top-bounds(b).top);
-    agents=palette.map((_,i)=>spawn(i));
-    announce('Assembling swarm');wake();
+    agents = palette.map(spawn);
+    measuring = true;
+    announce('Assembling swarm');
+    wake();
   }
-  function wake(){if(running&&!frame){last=performance.now();frame=requestAnimationFrame(tick);}}
-  function tick(now) {
-    frame=0;if(!running)return;
-    try {
-      const dt=Math.min(250,now-last);last=now;clock+=dt*speed;
-      let busy=false;
-      agents.forEach((agent,i)=>{
-        if(clock>intro&&!agent.job){
-          const job=jobs.find(eligible);
-          if(job){job.state='active';job.begin=clock;agent.job=job;if(job.kind==='text')prepareText(job);}
-        }
-        const job=agent.job;
-        let tx,ty;
-        if(job){
-          busy=true;
-          const r=bounds(job),p=Math.min(1,(clock-job.begin)/job.duration);
-          const draw=Math.min(1,p/.25), reveal=Math.max(0,(p-.25)/.75);
-          tx=r.left+r.width*ease(draw);ty=r.top+r.height*ease(draw);
-          agent.box.hidden=false;agent.box.classList.toggle('typing',job.kind==='text'&&p>.25);
-          Object.assign(agent.box.style,{left:r.left+'px',top:r.top+'px',width:r.width*ease(draw)+'px',height:r.height*ease(draw)+'px'});
-          agent.label.textContent=job.kind==='skyline'?'EXTRUDE / CITY':Math.round(r.width*draw)+' × '+Math.round(r.height*draw)+(p<.25?' / DRAW':job.kind==='text'?' / TYPE':' / FILL');
-          agent.gx.hidden=agent.gy.hidden=p>.3;
-          agent.gx.style.top=r.top+'px';agent.gy.style.left=r.left+'px';
-          if(job.kind==='text'){
-            const count=Math.floor(reveal*job.chars.length);
-            for(let j=job.visible||0;j<count;j++) job.chars[j].style.opacity='1';
-            job.visible=count;
-            if(count>0){const caret=job.chars[Math.min(count-1,job.chars.length-1)].getBoundingClientRect();tx=caret.right;ty=caret.bottom;}
-          }else if(job.kind==='skyline'){
-            job.elements[0].style.clipPath = 'inset(0 0 '+reveal*100+'% 0)';
-            tx=r.left+r.width/2;ty=r.bottom-reveal*r.height;
-          }else{
-            job.elements[0].style.opacity='1';job.elements[0].style.clipPath=`inset(${(1-ease(reveal))*100}% 0 0 0)`;
-          }
-          if(p===1){restore(job);if(job.kind==='skyline')job.elements[0].style.visibility='hidden';job.state='done';completed++;agent.job=null;agent.box.hidden=agent.gx.hidden=agent.gy.hidden=true;}
-        }else{
-          // Orbit into position; idle agents gently gather near the pointer.
-          const angle=clock/700+i*Math.PI/3;
-          tx=point.x+Math.cos(angle)*(45+i*9);ty=point.y+Math.sin(angle)*(30+i*7);
-          agent.box.hidden=agent.gx.hidden=agent.gy.hidden=true;
-        }
-        const follow=1-Math.exp(-dt/90);
-        agent.x+=(tx-agent.x)*follow;agent.y+=(ty-agent.y)*follow;
-        agent.cursor.style.transform=`translate(${Math.max(8,Math.min(innerWidth-82,agent.x))}px,${Math.max(8,Math.min(innerHeight-85,agent.y))}px)`;
-        agent.cursor.style.opacity=job||clock<intro?'1':'.45';
-      });
-      progress.style.width=(completed/jobs.length*100)+'%';
-      if(completed===jobs.length){finish();return;}
-      announce(clock<intro?'Assembling swarm':busy?`${completed}/${jobs.length} built`: 'Scroll to build ↓');
-      if(tour&&clock>intro&&!busy){
-        const next=jobs.find(j=>j.state==='pending');
-        if(next){const r=bounds(next);window.scrollBy({top:r.top-100,behavior:'instant'});}
+  function assign(agent,job) {
+    agent.job = job;
+    job.assigned = true;
+    job.begin = clock;
+    job.fromX = agent.x;
+    job.fromY = agent.y;
+    agent.cursor.classList.toggle('paint',job.kind==='paint');
+    if (job.kind==='text') {
+      prepareText(job);
+      measuring = true;
+    }
+    const {width,height} = job.rect;
+    agent.box.style.width = width+'px';
+    agent.box.style.height = height+'px';
+    agent.label.textContent = Math.round(width)+' × '+Math.round(height);
+  }
+
+  function draw(job,agent,p,r) {
+    const {box,label,gx,gy} = agent;
+    const draw = smooth(clamp(p/.24));
+    const reveal = clamp((p-.24)/.76);
+    const typing = job.kind==='text';
+    const city = job.kind==='skyline';
+    box.hidden = city;
+    box.classList.toggle('typing',typing && p>.24);
+    box.style.transform = move(r.left,r.top)+' scale('+draw+')';
+    label.hidden = draw<.75 || innerWidth<500;
+    if (draw===1 && !job.labeled) {
+      label.textContent += typing?' / TYPE':' / FILL';
+      job.labeled = true;
+    }
+    gx.hidden = gy.hidden = city || p>.25;
+    if (!gx.hidden) {
+      gx.style.transform = move(0,r.top);
+      gy.style.transform = move(r.left,0);
+    }
+    let x = r.left+r.width*draw, y = r.top+r.height*draw;
+    if (typing) {
+      const count = Math.floor(reveal*job.chars.length);
+      while (job.visible<count) job.chars[job.visible++].style.opacity='1';
+      if (count) {
+        x = job.carets[count-1].x;
+        y = job.carets[count-1].y-scrollY;
       }
-      if(busy||clock<intro||tour)frame=requestAnimationFrame(tick);
-    }catch(error){finish();console.error('Rebuild recovered safely',error);}
+    } else if (city) {
+      job.el.style.transform = 'scaleY('+(1-reveal)+')';
+      x = r.left+r.width/2;
+      y = r.top+r.height*(1-reveal);
+    } else {
+      job.el.style.opacity = '1';
+      job.el.style.clipPath = 'inset('+(1-smooth(reveal))*100+'% 0 0 0)';
+    }
+    return {x,y};
   }
-  replay.addEventListener('click',start);
-  skip.addEventListener('click',finish);
-  speedButton.addEventListener('click',()=>{speed=speed%3+1;speedButton.textContent=speed+'×';});
-  tourButton.addEventListener('click',()=>{if(reduced.matches)return;if(!running)start();tour=!tour;tourButton.setAttribute('aria-pressed',String(tour));wake();});
-  document.addEventListener('pointermove',e=>{point.x=e.clientX;point.y=e.clientY;},{passive:true});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Tab')finish();});
-  document.addEventListener('click',e=>{if(running&&e.target.closest('a,summary,#menu'))finish();});
-  window.addEventListener('scroll',wake,{passive:true});
-  // Manual scrolling takes over from Tour, without discarding the build.
-  for(const event of ['wheel','touchstart'])window.addEventListener(event,e=>{if(controls.contains(e.target))return;tour=false;tourButton.setAttribute('aria-pressed','false');},{passive:true});
-  let screenWidth=innerWidth;
-  window.addEventListener('resize',()=>{if(running&&innerWidth!==screenWidth)finish();screenWidth=innerWidth;});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)finish();});
-  reduced.addEventListener('change',finish);
-  const toggle = $('#swarm-toggle'), panel = $('#swarm-panel');
+
+  function update(agent,i,dt) {
+    const {cursor,job} = agent;
+    if (!job) {
+      const angle = clock/520+i*Math.PI/3;
+      const radius = Math.min(95,innerWidth*.23)*smooth(clamp(clock/intro));
+      if (clock<intro) {
+        agent.x = innerWidth/2+Math.cos(angle)*radius;
+        agent.y = innerHeight/2+Math.sin(angle)*radius;
+      }
+      cursor.style.opacity = clock<intro ? '1':'0';
+    } else {
+      const p = clamp((clock-job.begin)/job.duration);
+      const r = {...job.rect,top:job.rect.top-scrollY};
+      const painting = job.kind==='paint';
+      const target = painting ? paint(job,agent,p,r) : draw(job,agent,p,r);
+      // Fly to the start of each path, then lock the tip directly to the brush.
+      const flight = smooth(clamp((clock-job.begin)/(painting?job.duration*.07:160)));
+      const follow = painting ? 1 : 1-Math.exp(-dt/55);
+      agent.x += (job.fromX+(target.x-job.fromX)*flight-agent.x)*follow;
+      agent.y += (job.fromY+(target.y-job.fromY)*flight-agent.y)*follow;
+      cursor.style.opacity = '1';
+      cursor.classList.toggle('flip',agent.x>innerWidth-108);
+      if (p===1) {
+        restore(job);
+        if (painting && --art.remaining===0) art.canvas.remove();
+        if (job.kind==='skyline') job.el.style.visibility='hidden';
+        job.done = true;
+        completed++;
+        agent.job = null;
+        cursor.style.opacity = '0';
+        agent.box.hidden = agent.gx.hidden = agent.gy.hidden = true;
+      }
+    }
+    cursor.style.transform = move(agent.x-2,agent.y-2);
+  }
+
+  function wake() {
+    if (running && !frame) {
+      last = performance.now();
+      frame = requestAnimationFrame(tick);
+    }
+  }
+  function tick(now) {
+    frame = 0;
+    if (!running) return;
+    try {
+      const dt = Math.min(90,now-last)*speed;
+      last = now;
+      clock += dt;
+      if (measuring) measure();
+      if (clock>=intro) {
+        for (const agent of agents) {
+          if (agent.job) continue;
+          const next = jobs.find(eligible);
+          if (next) assign(agent,next);
+        }
+      }
+      // Batch all glyph measurements before moving any pointer.
+      if (measuring) measure();
+      agents.forEach((a,i) => update(a,i,dt));
+      if (completed===jobs.length) return finish();
+      const active = agents.filter(a => a.job);
+      const partial = active.reduce((sum,{job})=>sum+(clock-job.begin)/job.duration,0);
+      progress((completed+partial)/jobs.length);
+      if (clock>=intro) {
+        announce(active.some(a=>a.job.kind==='paint')?'Painting workbench':
+          active.some(a=>a.job.kind==='skyline')?'Building skyline':
+          active.length?'Building page':tour?'Touring page':'Scroll to build');
+        if (tour && !active.length) {
+          const next = jobs.find(job=>!job.done);
+          if (next && tourTarget!==next) {
+            tourTarget = next;
+            window.scrollTo({top:Math.max(0,next.rect.top-80),behavior:'smooth'});
+          }
+        }
+      }
+      if (active.length || clock<intro || tour || jobs.some(eligible)) frame=requestAnimationFrame(tick);
+    } catch (error) {
+      finish();
+      console.error('Swarm Rebuild stopped',error);
+    }
+  }
+
+  let pinned = false;
   function setPanel(open) {
-    controls.classList.toggle('is-expanded', open);
+    if (!open) pinned = false;
+    controls.classList.toggle('is-expanded',open);
     panel.inert = !open;
-    panel.setAttribute('aria-hidden', String(!open));
-    toggle.setAttribute('aria-expanded', String(open));
+    panel.setAttribute('aria-hidden',String(!open));
+    toggle.setAttribute('aria-expanded',String(open));
   }
-  toggle.addEventListener('click', e => setPanel(e.pointerType === 'mouse' ? true : !controls.classList.contains('is-expanded')));
-  controls.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') setPanel(true); });
-  controls.addEventListener('pointerleave', e => {
-    if (e.pointerType === 'mouse' && !panel.contains(document.activeElement)) setPanel(false);
+  const isOpen = () => toggle.getAttribute('aria-expanded')==='true';
+  // A hover previews the panel. Click once to pin it and again to close.
+  toggle.onclick = event => {
+    pinned = event.pointerType==='mouse' ? !pinned : !isOpen();
+    setPanel(pinned);
+  };
+  $('#close-panel').onclick = () => {
+    toggle.focus({preventScroll:true});
+    setPanel(false);
+  };
+  controls.addEventListener('pointerenter',event => {
+    if (event.pointerType==='mouse') setPanel(true);
   });
-  controls.addEventListener('focusin', e => {
-    if (e.target.matches(':focus-visible') || panel.contains(e.target)) setPanel(true);
+  controls.addEventListener('pointerleave',event => {
+    if (event.pointerType==='mouse' && !pinned && !panel.contains(document.activeElement)) setPanel(false);
   });
-  controls.addEventListener('focusout', () => queueMicrotask(() => {
+  controls.addEventListener('focusout',()=>queueMicrotask(()=>{
     if (!controls.contains(document.activeElement) && !controls.matches(':hover')) setPanel(false);
   }));
-  document.addEventListener('pointerdown', e => { if (!controls.contains(e.target)) setPanel(false); });
-  controls.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { toggle.focus(); setPanel(false); }
+  document.addEventListener('pointerdown',event=>{
+    if (!controls.contains(event.target)) setPanel(false);
   });
-  setPanel(false);
-  controls.hidden=false;
-  // The initial orbit gives fonts time to settle before typing starts.
-  if (location.hash && location.hash !== '#top') {
-    finish();
-  } else if (document.hidden) {
-    document.addEventListener('visibilitychange', start, {once:true});
-  } else {
+  replay.onclick = () => {
+    window.scrollTo({top:0,behavior:'instant'});
     start();
+    skip.focus({preventScroll:true});
+  };
+  skip.onclick = () => {
+    finish();
+    replay.focus({preventScroll:true});
+  };
+  speedButton.onclick = () => {
+    speed = speed%3+1;
+    speedButton.textContent = speed+'×';
+  };
+  tourButton.onclick = () => {
+    if (!running) {
+      window.scrollTo({top:0,behavior:'instant'});
+      start();
+    }
+    setTour(!tour);
+    wake();
+  };
+  document.addEventListener('keydown',event=>{
+    if (event.key==='Escape') {
+      if (isOpen()) $('#close-panel').click();
+      else finish();
+    }
+    if (event.key==='Tab' && !controls.contains(event.target)) finish();
+  });
+  document.addEventListener('click',event=>{
+    if (running && event.target.closest('a,summary,#menu')) finish();
+  });
+  window.addEventListener('scroll',wake,{passive:true});
+  for (const type of ['wheel','touchstart']) {
+    window.addEventListener(type,event=>{
+      if (tour && !controls.contains(event.target)) setTour(false);
+    },{passive:true});
   }
+  let screenWidth = innerWidth;
+  window.addEventListener('resize',()=>{
+    if (running && innerWidth!==screenWidth) finish();
+    screenWidth = innerWidth;
+    measuring = true;
+  });
+  document.addEventListener('visibilitychange',()=>{if (document.hidden) finish();});
+  motion.addEventListener('change',finish);
+  document.fonts.ready.then(()=>{measuring = true;});
+  setPanel(false);
+  if (location.hash && location.hash!=='#top') finish();
+  else if (document.hidden) document.addEventListener('visibilitychange',start,{once:true});
+  else start();
 })();

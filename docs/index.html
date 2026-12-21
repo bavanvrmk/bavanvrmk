@@ -10,8 +10,8 @@
   <meta property="og:image" content="https://bavanvrmk.github.io/bavanvrmk/lab.webp">
   <link rel="icon" href="favicon.svg">
   <link rel="preload" href="space.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=7">
-  <script src="swarm.js?v=7" defer></script>
+  <link rel="stylesheet" href="style.css?v=8">
+  <script src="swarm.js?v=8" defer></script>
 </head>
 <body id="top">
   <a href="#main" class="skip">Skip to content</a>
@@ -105,6 +105,30 @@
     </div>
   </footer>
   <div id="swarm-layer" aria-hidden="true"></div>
-  <div class="swarm-controls" hidden><button id="swarm-toggle" class="swarm-orb" type="button" aria-label="Animation controls" aria-expanded="false" aria-controls="swarm-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3 20 15l-7 1-3 6z" fill="currentColor"/><circle cx="19" cy="5" r="2" fill="#8be0c5"/></svg></button><div id="swarm-panel" class="swarm-panel" inert aria-hidden="true"><div class="build-progress" aria-hidden="true"></div><span class="live-dot"></span><span id="swarm-status" role="status">Ready to build</span><button id="replay" type="button">Replay build</button><button id="tour" type="button" aria-pressed="false">Tour</button><button id="speed" type="button" aria-label="Build speed">1×</button><button id="skip" type="button" hidden>Go live</button></div></div>
+  <aside class="swarm-controls" aria-label="Swarm Rebuild" hidden>
+    <button id="swarm-toggle" type="button" aria-label="Swarm Rebuild controls" aria-expanded="false" aria-controls="swarm-panel">
+      <svg viewBox="0 0 28 26" width="28" height="26" aria-hidden="true">
+        <path fill="currentColor" d="M2 1h3v3h3v3h3v3h3v3h3v3h-6v3h2v5H9v-4H7v-3H5v3H2z"/>
+        <path fill="#fbad82" d="M20 1h2v4h4v2h-4v4h-2V7h-4V5h4z"/>
+        <path fill="#c5abff" d="M20 16h4v4h-4z"/>
+      </svg>
+      <span>Swarm</span>
+      <svg class="chevron" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m3 10 5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+      <span class="build-progress" aria-hidden="true"></span>
+    </button>
+    <div id="swarm-panel" inert aria-hidden="true">
+      <div class="panel-title"><img src="favicon.svg" alt="" width="22" height="22">Swarm Rebuild
+        <button id="close-panel" aria-label="Close controls"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m2 2 12 12M2 14 14 2" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      </div>
+      <div class="readout"><span id="swarm-status" role="status"></span><span id="percent"></span></div>
+      <div class="meter" aria-hidden="true"><span></span></div>
+      <div class="actions">
+        <button id="replay">Replay</button>
+        <button id="skip" hidden>Go live</button>
+        <button id="tour" aria-pressed="false">Tour</button>
+        <button id="speed" title="Build speed">1×</button>
+      </div>
+    </div>
+  </aside>
 </body>
 </html>

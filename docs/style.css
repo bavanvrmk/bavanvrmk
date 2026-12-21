@@ -152,51 +152,83 @@ footer{background:#0f1122;padding-bottom:max(24px,env(safe-area-inset-bottom))}
 }
 @media(prefers-reduced-motion:no-preference){.scene img{transition:transform .55s var(--ease)}}
 
-/* Swarm Rebuild */
-.swarm-controls,#swarm-layer{--pink:#ff8fce;--text:var(--ink);--mono:Plex,monospace}
+/* Keep the camera still until the last tile lands. */
+.scene canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
 figure>a{position:relative}
-.city-mask{position:absolute;top:0;bottom:0;background:var(--night);pointer-events:none}
-.swarm-controls{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;border:1px solid #66516c;background:#21192ef5;box-shadow:0 8px 40px #0008;border-radius:50px;padding:10px 12px 10px 18px;z-index:50;white-space:nowrap;font:10px var(--mono)}
-.live-dot{height:6px;width:6px;background:var(--pink);border-radius:50%}
-.swarm-controls button{border:1px solid #65506d;background:#382842;border-radius:30px;color:var(--text);padding:9px 12px;font:10px var(--mono);cursor:pointer}
-.swarm-controls button:hover{background:#563b60}
-#swarm-layer{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
-.cursor{position:absolute;top:0;left:0;will-change:transform;color:var(--cursor);filter:drop-shadow(0 2px 3px #0005)}
-.cursor svg{width:20px;height:25px;display:block}
-.cursor span{display:block;background:var(--cursor);color:#160f21;font:bold 9px var(--mono);padding:5px 7px;margin:0 0 0 15px;border-radius:3px}
-.build-outline{position:fixed;border:1px solid var(--cursor);pointer-events:none;box-shadow:0 0 18px #ff8fce15}
-.build-outline:before,.build-outline:after{content:'';width:5px;height:5px;background:var(--cursor);position:absolute}
+.city-mask{position:absolute;inset-block:0;background:var(--night);pointer-events:none;transform-origin:top}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.typing-char{transition:opacity 65ms}
+
+#swarm-layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:40;contain:strict}
+.cursor,.build-outline,.guide-x,.guide-y{position:absolute;top:0;left:0;will-change:transform}
+.cursor{z-index:2;transition:opacity .2s;filter:drop-shadow(0 2px 3px #020312aa)}
+.cursor svg{display:block;width:26px;height:32px}
+.cursor span{
+  position:absolute;top:26px;left:18px;padding:3px 7px;
+  font:500 11px/1.4 Space,sans-serif;color:var(--cursor);background:#0a0c1af5;
+  border:1px solid color-mix(in srgb,var(--cursor) 55%,transparent);border-radius:2px 6px 6px;
+  transition:opacity .18s
+}
+.cursor.paint span{opacity:0}
+.cursor.flip span{left:auto;right:28px}
+.build-outline{border:1px dashed var(--cursor);transform-origin:top left}
+.build-outline:before,.build-outline:after{content:"";position:absolute;width:5px;height:5px;background:var(--cursor)}
 .build-outline:before{top:-3px;left:-3px}
 .build-outline:after{bottom:-3px;right:-3px}
-.build-progress{position:absolute;left:0;bottom:0;height:2px;background:linear-gradient(90deg,#ff8fce,#8be0c5);width:0;transition:width .2s}
-.swarm-controls button[aria-pressed=true]{background:#a56a9a;color:#fff}
-.cursor{transition:opacity .2s}
-.cursor span{box-shadow:0 3px 12px #0004}
-.measurement{position:absolute;top:-25px;left:0;color:var(--cursor);font:9px var(--mono);background:#100b19;padding:4px 6px;white-space:nowrap}
-.guide-x,.guide-y{position:fixed;pointer-events:none;opacity:.35}
-.guide-x{left:0;right:0;border-top:1px dashed var(--cursor)}
-.guide-y{top:0;bottom:0;border-left:1px dashed var(--cursor)}
-.ruler-top{position:fixed;top:0;left:0;right:0;height:7px;background:repeating-linear-gradient(90deg,#b9a3cb70 0 1px,transparent 1px 20px)}
-.ruler-left{position:fixed;top:0;left:0;bottom:0;width:7px;background:repeating-linear-gradient(0deg,#b9a3cb70 0 1px,transparent 1px 20px)}
-.typing-char{transition:opacity .07s}
-.build-outline{border-style:dashed}
 .build-outline.typing{border-style:solid;border-width:0 0 1px}
-.build-outline.typing:after{height:18px;width:2px;bottom:0}
-.live-dot{flex-shrink:0}
-.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
-/* A single continuous surface morphs from orb to control capsule. */
-.swarm-controls{left:auto;right:max(22px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));transform:none;display:block;width:54px;height:54px;max-width:calc(100vw - 32px);padding:0;border:1px solid #8e5b88;border-radius:27px;background:#261a32f5;box-shadow:0 8px 28px #0006,0 0 24px #ff8fce12;backdrop-filter:blur(18px);overflow:hidden;white-space:normal;transition:width .42s cubic-bezier(.22,1,.36,1),height .42s cubic-bezier(.22,1,.36,1),border-radius .42s,background .3s,box-shadow .3s}
-.swarm-controls.is-expanded{width:330px;height:104px;border-radius:32px;background:#21192ff5;box-shadow:0 12px 45px #0008,0 0 28px #ff8fce18}
-.swarm-controls .swarm-orb{position:absolute;right:0;bottom:0;display:grid;place-items:center;width:52px;height:52px;padding:14px;border:0;border-radius:50%;background:transparent;color:var(--pink);box-shadow:none;cursor:pointer;z-index:2}
-.swarm-controls .swarm-orb:hover,.swarm-controls .swarm-orb[aria-expanded=true]{background:transparent;box-shadow:none}
-.swarm-orb svg{width:25px;height:25px;transition:transform .42s cubic-bezier(.22,1,.36,1)}.is-expanded .swarm-orb svg{transform:rotate(135deg) scale(.85)}
-.swarm-controls button:focus-visible{outline-offset:-4px}
-.swarm-panel{position:absolute;left:18px;top:18px;right:18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;width:294px;max-width:calc(100vw - 70px);padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .15s,transform .25s,visibility 0s .2s;pointer-events:none}
-.is-expanded .swarm-panel{opacity:1;visibility:visible;transform:translateY(0);transition:opacity .2s .12s,transform .3s .1s,visibility 0s;pointer-events:auto}
-.swarm-panel:after{content:none}.swarm-panel #swarm-status{flex:1 0 calc(100% - 24px);max-width:none;font:11px var(--mono);white-space:nowrap}.swarm-panel .live-dot{width:6px;flex:none}
-.swarm-panel .build-progress{top:-18px;bottom:auto;height:2px;max-width:100%;left:0;border-radius:2px}.swarm-panel button{font:11px var(--mono);padding:9px 11px;border-radius:10px;margin:0}
-@media(max-width:440px){.swarm-controls{right:16px;bottom:max(16px,env(safe-area-inset-bottom))}}
+.measurement{position:absolute;top:-22px;left:0;color:var(--cursor);font:11px Plex,monospace;background:var(--night);padding:3px 5px;white-space:nowrap}
+.guide-x,.guide-y{opacity:.4}
+.guide-x{right:0;border-top:1px dashed var(--cursor)}
+.guide-y{bottom:0;border-left:1px dashed var(--cursor)}
+.ruler-top,.ruler-left{position:absolute;left:0;top:0}
+.ruler-top{right:0;height:7px;background:repeating-linear-gradient(90deg,#b9a3cb70 0 1px,transparent 1px 20px)}
+.ruler-left{bottom:0;width:7px;background:repeating-linear-gradient(0deg,#b9a3cb70 0 1px,transparent 1px 20px)}
 
-.swarm-panel{column-gap:6px}
-.swarm-panel button{padding:10px 8px}
-@media(max-width:355px){.swarm-panel button{padding-inline:5px}}
+/* Corner controller */
+.swarm-controls{
+  position:fixed;right:max(24px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));
+  z-index:50;--progress:0;font:14px Plex,monospace
+}
+#swarm-toggle,#swarm-panel{
+  border:1px solid #454a67;background:#101426;color:var(--ink);
+  box-shadow:0 6px 24px #02041270,inset 0 1px #ffffff0f
+}
+#swarm-toggle{
+  display:flex;align-items:center;gap:10px;padding:0 14px;height:48px;
+  border-radius:10px;position:relative;overflow:hidden
+}
+#swarm-toggle svg:first-child{color:var(--mint);transition:transform .28s var(--ease)}
+#swarm-toggle:hover svg:first-child{transform:rotate(-8deg)}
+#swarm-toggle:hover,#swarm-toggle[aria-expanded=true]{border-color:var(--mint)}
+.chevron{transition:transform .26s var(--ease);color:var(--soft)}
+.is-expanded .chevron{transform:rotate(180deg)}
+#swarm-panel{
+  position:absolute;right:0;bottom:calc(100% + 10px);padding:16px;
+  width:min(286px,calc(100vw - 32px));border-radius:14px;
+  transform-origin:bottom right;opacity:0;visibility:hidden;transform:translateY(6px) scale(.94);
+  transition:opacity .16s,transform .22s var(--ease),visibility 0s .22s
+}
+#swarm-panel:after{content:"";position:absolute;top:100%;height:12px;inset-inline:0}
+.is-expanded #swarm-panel{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.panel-title,.readout,.actions{display:flex;align-items:center;gap:10px}
+.panel-title{font:600 17px Space,sans-serif;letter-spacing:-.03em}
+#close-panel{margin:-8px -8px -8px auto;width:38px;height:38px;display:grid;place-items:center;color:var(--soft)}
+#close-panel:hover{color:white}
+.readout{margin:16px 0 8px;font-size:12px;color:var(--soft);justify-content:space-between}
+#percent{color:var(--mint);font-variant-numeric:tabular-nums}
+.meter{height:6px;background:#30374b;mask:repeating-linear-gradient(90deg,#000 0 8px,transparent 8px 10px)}
+.build-progress,.meter span{display:block;background:var(--mint);transform:scaleX(var(--progress));transform-origin:left;height:100%}
+.build-progress{position:absolute;inset:auto 0 0;height:2px}
+.actions{margin-top:18px;gap:8px}
+.actions button{height:42px;flex:1;border-radius:6px;background:#222841;border:1px solid #414861;font-size:13px}
+.actions button:hover,.actions button[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}
+.actions #replay,.actions #skip{flex:1.4;background:var(--mint);color:var(--night);border-color:transparent}
+.actions #replay:hover,.actions #skip:hover{background:#b3ffe8}
+@media(max-width:620px){
+  .swarm-controls{bottom:max(16px,env(safe-area-inset-bottom));right:16px}
+  #swarm-toggle{width:48px;justify-content:center;padding:0}
+  #swarm-toggle span:not(.build-progress),.chevron{display:none}
+  .cursor svg{width:21px;height:26px}
+  .cursor span{top:23px;left:11px}
+
+}
