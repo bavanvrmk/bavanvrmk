@@ -1,178 +1,182 @@
-// Original page-specific choreography; no code imported from the browser extension.
-(() => {
-  'use strict';
-  const $ = s => document.querySelector(s);
-  const layer = $('#swarm-layer'), controls = $('.swarm-controls');
-  const status = $('#swarm-status'), replay = $('#replay'), skip = $('#skip');
-  const tourButton = $('#tour'), speedButton = $('#speed'), progress = $('.build-progress');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const palette = ['#ff8fce','#b8a0ff','#8be0c5','#ffd18c','#8acbff','#f7a199'];
-  const names = ['Layout','Typography','Hardware','Architecture','Pixels','Detail'];
-  let jobs = [], agents = [], frame = 0, running = false, tour = false, speed = 1;
-  let last = 0, clock = 0, completed = 0, intro = 700, lastStatus = '';
-  const point = {x:innerWidth/2,y:innerHeight/2};
-  const ease = t => 1-Math.pow(1-t,3);
-  function announce(text) { if (text !== lastStatus) { status.textContent=text; lastStatus=text; } }
-  function restore(job) {
-    job.elements.forEach((el,i)=>{el.style.opacity=job.original[i].opacity;el.style.clipPath=job.original[i].clip;});
-    job.texts?.forEach(({node,host})=>host.replaceWith(node));
-    job.texts = null;
-  }
-  function finish() {
-    cancelAnimationFrame(frame); frame=0; running=false;
-    jobs.forEach(restore); jobs=[]; agents=[]; layer.replaceChildren();
-    document.body.classList.remove('swarm-active');
-    skip.hidden=true; replay.hidden=false; tour=false;
-    tourButton.setAttribute('aria-pressed','false');
-    progress.style.width='100%'; announce(reduced.matches?'Reduced motion':'Live · explore');
-  }
-  function makeJob(elements,kind,duration) {
-    const job={elements,kind,duration,state:'pending',original:elements.map(el=>({opacity:el.style.opacity,clip:el.style.clipPath}))};
-    elements.forEach(el=>el.style.opacity='0');
-    jobs.push(job);
-  }
-  function prepareText(job) {
-    const el=job.elements[0];
-    const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
-    const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
-    job.texts=[];job.chars=[];
-    nodes.filter(node=>node.textContent.trim()).forEach(node=>{
-      const host=document.createElement('span');
-      for(const char of node.textContent){const span=document.createElement('span');span.textContent=char;span.style.opacity='0';span.className='typing-char';span.setAttribute('aria-hidden','true');host.append(span);job.chars.push(span);}
-      node.replaceWith(host);const accessible=document.createElement('span');accessible.className='sr-only';accessible.append(node);host.append(accessible);job.texts.push({node,host});
+const menu = document.querySelector('#menu');
+const nav = document.querySelector('nav');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const hero = document.querySelector('.hero');
+const image = document.querySelector('.scene img');
+const clock = document.querySelector('time');
+const local = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit'
+});
+function updateTime() {
+  clock.textContent = local.format(new Date());
+}
+updateTime();
+setInterval(updateTime, 15000);
+
+function setMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+}
+menu.hidden = false;
+menu.onclick = () => setMenu(menu.getAttribute('aria-expanded') !== 'true');
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) setMenu(false);
+});
+document.addEventListener('focusin', event => {
+  if (!event.target.closest('header')) setMenu(false);
+});
+
+function showProject() {
+  const project = document.getElementById(location.hash.slice(1));
+  if (project instanceof HTMLDetailsElement) project.open = true;
+}
+showProject();
+window.addEventListener('hashchange', showProject);
+// Move subsequent rows from their previous position without animating height.
+const shifts = new WeakMap();
+for (const project of document.querySelectorAll('details')) {
+  project.querySelector('summary').addEventListener('click', event => {
+    if (motion.matches || !controls.hidden) return;
+    event.preventDefault();
+    const below = [...document.querySelectorAll('details, #about, #skyline, footer')]
+      .filter(node => project.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING);
+    const before = below.map(node => node.getBoundingClientRect().top);
+    project.open = !project.open;
+    below.forEach(node => shifts.get(node)?.cancel());
+    const offsets = below.map((node, i) => before[i] - node.getBoundingClientRect().top);
+    below.forEach((node, i) => {
+      shifts.set(node, node.animate([
+        {transform: 'translateY(' + offsets[i] + 'px)'},
+        {transform: 'translateY(0)'}
+      ], {duration:260, easing:'cubic-bezier(.2,.75,.25,1)'}));
     });
-    el.style.opacity=job.original[0].opacity;
-  }
-  function spawn(i) {
-    const cursor=document.createElement('div');cursor.className='cursor';cursor.style.setProperty('--cursor',palette[i]);
-    cursor.innerHTML='<svg viewBox="0 0 20 25"><path d="M2 1 L18 16 L10 16 L6 23 Z" fill="currentColor" stroke="#100d19" stroke-width="1.5"/></svg><span>'+names[i]+'</span>';
-    const box=document.createElement('div');box.className='build-outline';box.hidden=true;box.style.setProperty('--cursor',palette[i]);
-    const label=document.createElement('span');label.className='measurement';box.append(label);
-    const gx=document.createElement('div'),gy=document.createElement('div');gx.className='guide-x';gy.className='guide-y';
-    [gx,gy].forEach(el=>{el.style.setProperty('--cursor',palette[i]);el.hidden=true;});
-    layer.append(cursor,box,gx,gy);
-    return {cursor,box,label,gx,gy,x:innerWidth/2,y:innerHeight/2,job:null};
-  }
-  function bounds(job){
-    if(job.kind!=='skyline')return job.elements[0].getBoundingClientRect();
-    const rects=job.elements.map(el=>el.getBoundingClientRect());
-    const left=Math.min(...rects.map(r=>r.left)),top=Math.min(...rects.map(r=>r.top));
-    const right=Math.max(...rects.map(r=>r.right)),bottom=Math.max(...rects.map(r=>r.bottom));
-    return {left,top,right,bottom,width:right-left,height:bottom-top};
-  }
-  function eligible(job){const r=bounds(job);return job.state==='pending'&&r.top<innerHeight-65&&r.bottom>0;}
-  function start() {
-    finish();if(reduced.matches)return;
-    running=true;clock=0;last=performance.now();completed=0;progress.style.width='0%';
-    replay.hidden=true;skip.hidden=false;document.body.classList.add('swarm-active');
-    const rulers=document.createElement('div');rulers.innerHTML='<div class="ruler-top"></div><div class="ruler-left"></div>';layer.append(rulers);
-    // Work at text-layer resolution. Keep real links and semantic DOM throughout.
-    document.querySelectorAll('main h1,main h2,main h3,main p,main .tags span,main .skills span,main .project-number,main .hero-links a,main .contact>a,main .discipline-strip span,main .console-bar,main .console-bottom').forEach(el=>makeJob([el],'text',Math.min(2200,650+el.textContent.length*12)));
-    document.querySelectorAll('.system-art').forEach(el=>makeJob([el],'box',2300));
-    // Build the saved SVG in x-ordered columns, preserving its actual data.
-    const svg=$('.skyline-art svg');
-    const columns=new Map();
-    if(svg) [...svg.children].filter(el=>['rect','text'].includes(el.tagName)&&el.getAttribute('width')!=='100%').forEach(el=>{
-      const key=Math.floor((Number(el.getAttribute('x'))||0)/40);
-      if(!columns.has(key))columns.set(key,[]);columns.get(key).push(el);
-    });
-    [...columns.entries()].sort((a,b)=>a[0]-b[0]).forEach(([,els])=>makeJob(els.sort((a,b)=>Number(b.getAttribute('y'))-Number(a.getAttribute('y'))),'skyline',950));
-    jobs.sort((a,b)=>bounds(a).top-bounds(b).top);
-    agents=palette.map((_,i)=>spawn(i));
-    announce('Assembling swarm');wake();
-  }
-  function wake(){if(running&&!frame){last=performance.now();frame=requestAnimationFrame(tick);}}
-  function tick(now) {
-    frame=0;if(!running)return;
-    try {
-      const dt=Math.min(250,now-last);last=now;clock+=dt*speed;
-      let busy=false;
-      agents.forEach((agent,i)=>{
-        if(clock>intro&&!agent.job){
-          const job=jobs.find(eligible);
-          if(job){job.state='active';job.begin=clock;agent.job=job;if(job.kind==='text')prepareText(job);}
-        }
-        const job=agent.job;
-        let tx,ty;
-        if(job){
-          busy=true;
-          const r=bounds(job),p=Math.min(1,(clock-job.begin)/job.duration);
-          const draw=Math.min(1,p/.25), reveal=Math.max(0,(p-.25)/.75);
-          tx=r.left+r.width*ease(draw);ty=r.top+r.height*ease(draw);
-          agent.box.hidden=false;agent.box.classList.toggle('typing',job.kind==='text'&&p>.25);
-          Object.assign(agent.box.style,{left:r.left+'px',top:r.top+'px',width:r.width*ease(draw)+'px',height:r.height*ease(draw)+'px'});
-          agent.label.textContent=job.kind==='skyline'?'EXTRUDE / CITY':Math.round(r.width*draw)+' × '+Math.round(r.height*draw)+(p<.25?' / DRAW':job.kind==='text'?' / TYPE':' / FILL');
-          agent.gx.hidden=agent.gy.hidden=p>.3;
-          agent.gx.style.top=r.top+'px';agent.gy.style.left=r.left+'px';
-          if(job.kind==='text'){
-            const count=Math.floor(reveal*job.chars.length);
-            job.chars.forEach((char,j)=>{char.style.opacity=j<count?'1':'0';});
-            if(count>0){const caret=job.chars[Math.min(count-1,job.chars.length-1)].getBoundingClientRect();tx=caret.right;ty=caret.bottom;}
-          }else if(job.kind==='skyline'){
-            job.elements.forEach((el,j)=>{el.style.opacity=reveal>j/job.elements.length?'1':'0';});
-            const lit=job.elements[Math.min(job.elements.length-1,Math.floor(reveal*job.elements.length))].getBoundingClientRect();tx=lit.right;ty=lit.top;
-          }else{
-            job.elements[0].style.opacity='1';job.elements[0].style.clipPath=`inset(${(1-ease(reveal))*100}% 0 0 0)`;
-          }
-          if(p===1){restore(job);job.state='done';completed++;agent.job=null;agent.box.hidden=agent.gx.hidden=agent.gy.hidden=true;}
-        }else{
-          // Orbit into position; idle agents gently gather near the pointer.
-          const angle=clock/700+i*Math.PI/3;
-          tx=point.x+Math.cos(angle)*(45+i*9);ty=point.y+Math.sin(angle)*(30+i*7);
-          agent.box.hidden=agent.gx.hidden=agent.gy.hidden=true;
-        }
-        const follow=1-Math.exp(-dt/90);
-        agent.x+=(tx-agent.x)*follow;agent.y+=(ty-agent.y)*follow;
-        agent.cursor.style.transform=`translate(${Math.max(8,Math.min(innerWidth-82,agent.x))}px,${Math.max(8,Math.min(innerHeight-85,agent.y))}px)`;
-        agent.cursor.style.opacity=job||clock<intro?'1':'.45';
-      });
-      progress.style.width=(completed/jobs.length*100)+'%';
-      if(completed===jobs.length){finish();return;}
-      announce(clock<intro?'Assembling swarm':busy?`${completed}/${jobs.length} built`: 'Scroll to build ↓');
-      if(tour&&clock>intro&&!busy){
-        const next=jobs.find(j=>j.state==='pending');
-        if(next){const r=bounds(next);window.scrollBy({top:r.top-100,behavior:'instant'});}
+  });
+  project.addEventListener('toggle', () => {
+    if (project.open) history.replaceState(null, '', '#' + project.id);
+    else if (location.hash === '#' + project.id) history.replaceState(null, '', '#work');
+  });
+}
+
+// A small amount of camera travel, only while a mouse is over the desk.
+const fine = matchMedia('(hover: hover) and (min-width: 1051px)');
+function resetCamera() {
+  image.style.transform = '';
+}
+hero.addEventListener('pointermove', event => {
+  if (!fine.matches || motion.matches || event.pointerType !== 'mouse') return;
+  const offset = 1 - 2 * event.clientX / innerWidth;
+  image.style.transform = 'scale(1.018) translateX(' + offset * .75 + '%)';
+});
+hero.addEventListener('pointerleave', resetCamera);
+
+// The optional cursor build runs on the browser animation timeline.
+// Measure once, then animate transforms and opacity without frame-by-frame layout.
+const play = document.querySelector('#play');
+const controls = document.querySelector('#controls');
+const speed = document.querySelector('#speed');
+const tour = document.querySelector('#tour');
+const stop = document.querySelector('#stop');
+const colors = ['#ff8fce','#b8a0ff','#8be0c5','#ffd18c','#8acbff','#f7a199'];
+let animations = [];
+let pointers = [];
+let rate = 1;
+let touring = false;
+
+function setTour(enabled) {
+  touring = enabled;
+  tour.setAttribute('aria-pressed', String(enabled));
+}
+
+function finish() {
+  const active = controls.contains(document.activeElement);
+  animations.forEach(animation => animation.cancel());
+  pointers.forEach(pointer => pointer.remove());
+  animations = [];
+  pointers = [];
+  controls.hidden = true;
+  play.hidden = motion.matches;
+  setTour(false);
+  if (active && !play.hidden) play.focus({preventScroll:true});
+}
+
+function build() {
+  if (motion.matches || !controls.hidden) return;
+  const targets = [...document.querySelectorAll(
+    '.intro > *, .scene, .heading, #work details, .bio > *, figure, .credits'
+  )];
+  const blocks = targets.map(element => {
+    const {left, top, width, height} = element.getBoundingClientRect();
+    return {element, x:left + scrollX, y:top + scrollY, width, height};
+  }).sort((a,b) => a.y - b.y);
+  play.hidden = true;
+  controls.hidden = false;
+  stop.focus({preventScroll:true});
+  pointers = colors.map(color => {
+    const pointer = document.createElement('div');
+    pointer.className = 'pointer';
+    pointer.style.background = color;
+    pointer.setAttribute('aria-hidden', 'true');
+    document.body.append(pointer);
+    return pointer;
+  });
+  const at = (x,y) => 'translate(' + x + 'px,' + y + 'px)';
+  blocks.forEach(({element,x,y,width,height}, index) => {
+    const delay = Math.floor(index / pointers.length) * 2000 + (index % pointers.length) * 180;
+    const pointer = pointers[index % pointers.length];
+    const timing = {delay, duration:970, easing:'cubic-bezier(.2,.65,.3,1)'};
+    const sweep = pointer.animate([
+      {transform:at(x+6,y+height*.5), opacity:0},
+      {transform:at(x+18,y+height*.2), opacity:1, offset:.25},
+      {transform:at(x+width*.85,y+height*.7), opacity:1, offset:.8},
+      {transform:at(x+width-25,y+height*.8), opacity:0}
+    ], timing);
+    const reveal = element.animate([
+      {opacity:.03, transform:'translateY(14px)'},
+      {opacity:1, transform:'translateY(0)'}
+    ], {...timing, delay:delay+120, fill:'backwards'});
+    sweep.onfinish = () => {
+      if (!touring) return;
+      const next = blocks[index+1];
+      if (next && next.y > scrollY + innerHeight*.8) {
+        window.scrollTo({top:next.y-40, behavior:'smooth'});
       }
-      if(busy||clock<intro||tour)frame=requestAnimationFrame(tick);
-    }catch(error){finish();console.error('Rebuild recovered safely',error);}
+    };
+    animations.push(sweep, reveal);
+  });
+  animations.forEach(animation => animation.playbackRate = rate);
+  animations.at(-1).onfinish = finish;
+}
+
+play.onclick = build;
+stop.onclick = finish;
+tour.onclick = () => setTour(!touring);
+speed.onclick = () => {
+  rate = rate % 3 + 1;
+  speed.textContent = rate + '×';
+  animations.forEach(animation => animation.updatePlaybackRate(rate));
+};
+for (const type of ['wheel','touchstart']) {
+  window.addEventListener(type, event => {
+    if (touring && !controls.contains(event.target)) setTour(false);
+  }, {passive:true});
+}
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    if (menu.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      menu.focus();
+    }
+    finish();
   }
-  replay.addEventListener('click',start);
-  skip.addEventListener('click',finish);
-  speedButton.addEventListener('click',()=>{speed=speed%3+1;speedButton.textContent=speed+'×';});
-  tourButton.addEventListener('click',()=>{if(reduced.matches)return;if(!running)start();tour=!tour;tourButton.setAttribute('aria-pressed',String(tour));wake();});
-  document.addEventListener('pointermove',e=>{point.x=e.clientX;point.y=e.clientY;},{passive:true});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Tab')finish();});
-  document.addEventListener('click',e=>{if(running&&e.target.closest('a'))finish();});
-  window.addEventListener('scroll',wake,{passive:true});
-  // Manual scrolling takes over from Tour, without discarding the build.
-  for(const event of ['wheel','touchstart'])window.addEventListener(event,()=>{tour=false;tourButton.setAttribute('aria-pressed','false');},{passive:true});
-  window.addEventListener('resize',()=>{if(running)finish();});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)finish();});
-  reduced.addEventListener('change',finish);
-  const toggle = $('#swarm-toggle'), panel = $('#swarm-panel');
-  function setPanel(open) {
-    controls.classList.toggle('is-expanded', open);
-    panel.inert = !open;
-    panel.setAttribute('aria-hidden', String(!open));
-    toggle.setAttribute('aria-expanded', String(open));
-  }
-  toggle.addEventListener('click', e => setPanel(e.pointerType === 'mouse' ? true : !controls.classList.contains('is-expanded')));
-  controls.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') setPanel(true); });
-  controls.addEventListener('pointerleave', e => {
-    if (e.pointerType === 'mouse' && !panel.contains(document.activeElement)) setPanel(false);
-  });
-  controls.addEventListener('focusin', e => {
-    if (e.target.matches(':focus-visible') || panel.contains(e.target)) setPanel(true);
-  });
-  controls.addEventListener('focusout', () => queueMicrotask(() => {
-    if (!controls.contains(document.activeElement) && !controls.matches(':hover')) setPanel(false);
-  }));
-  document.addEventListener('pointerdown', e => { if (!controls.contains(e.target)) setPanel(false); });
-  controls.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { toggle.focus(); setPanel(false); }
-  });
-  setPanel(false);
-  controls.hidden=false;
-  // Allow layout and fonts to settle before measuring; all content is visible if JS fails.
-  document.fonts.ready.then(start);
-})();
+});
+document.addEventListener('click', event => {
+  if (!controls.hidden && event.target.closest('a,summary')) finish();
+});
+window.addEventListener('resize', () => {
+  resetCamera();
+  if (!controls.hidden) finish();
+});
+motion.addEventListener('change', () => {
+  resetCamera();
+  finish();
+});
+finish();
