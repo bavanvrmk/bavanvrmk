@@ -161,16 +161,16 @@ figure>a{position:relative}
 
 #swarm-layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:40;contain:strict}
 .cursor,.build-outline,.guide-x,.guide-y{position:absolute;top:0;left:0;will-change:transform}
-.cursor{z-index:2;transition:opacity .2s;filter:drop-shadow(0 2px 3px #020312aa)}
-.cursor svg{display:block;width:26px;height:32px}
+.cursor{z-index:2;transition:opacity .2s;filter:drop-shadow(0 1px 1.5px #020312bf)}
+.cursor svg{display:block;width:20px;height:20px}
 .cursor span{
-  position:absolute;top:26px;left:18px;padding:3px 7px;
+  position:absolute;top:17px;left:14px;padding:2px 6px;
   font:500 11px/1.4 Space,sans-serif;color:var(--cursor);background:#0a0c1af5;
   border:1px solid color-mix(in srgb,var(--cursor) 55%,transparent);border-radius:2px 6px 6px;
   transition:opacity .18s
 }
 .cursor.paint span{opacity:0}
-.cursor.flip span{left:auto;right:28px}
+.cursor.flip span{left:auto;right:22px}
 .build-outline{border:1px dashed var(--cursor);transform-origin:top left}
 .build-outline:before,.build-outline:after{content:"";position:absolute;width:5px;height:5px;background:var(--cursor)}
 .build-outline:before{top:-3px;left:-3px}
@@ -228,7 +228,7 @@ figure>a{position:relative}
   .swarm-controls{bottom:max(16px,env(safe-area-inset-bottom));right:16px}
   #swarm-toggle{width:48px;justify-content:center;padding:0}
   #swarm-toggle span:not(.build-progress),.chevron{display:none}
-  .cursor svg{width:21px;height:26px}
-  .cursor span{top:23px;left:11px}
+  .cursor svg{width:17px;height:17px}
+  .cursor span{top:15px;left:11px}
 
 }

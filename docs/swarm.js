@@ -264,11 +264,11 @@ document.addEventListener('keydown', event => {
     }
     const cursor = item('cursor');
     const id = 'edge-'+i;
-    cursor.innerHTML = `<svg viewBox="0 0 26 32" aria-hidden="true">
-      <defs><linearGradient id="${id}" x1="0" y1="0" x2=".92" y2="1">
-        <stop stop-color="#fff"/><stop offset=".32" stop-color="${color}"/><stop offset="1" stop-color="${end}"/>
+    cursor.innerHTML = `<svg viewBox="0 0 20 20" aria-hidden="true">
+      <defs><linearGradient id="${id}" x1="0" y1="1" x2="1" y2="0">
+        <stop stop-color="${color}"/><stop offset=".5" stop-color="${color}"/><stop offset="1" stop-color="${end}"/>
       </linearGradient></defs>
-      <path d="M2 2v24l6.4-6.1 4.4 10 5.1-2.25-4.35-9.8H23Z" fill="#080a12" stroke="url(#${id})" stroke-width="2.3" stroke-linejoin="round"/>
+      <path d="M1.55 3.1C1.2 2 2 1.2 3.1 1.55L17.5 7.4C18.8 7.94 18.73 9.48 17.36 9.86L11.92 11.4Q11.52 11.52 11.4 11.92L9.86 17.36C9.48 18.73 7.94 18.8 7.4 17.5Z" fill="#08090c" stroke="url(#${id})" stroke-width="1.75" stroke-linejoin="round"/>
     </svg><span>${name}</span>`;
     const box = item('build-outline');
     const label = document.createElement('span');
