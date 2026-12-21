@@ -2,164 +2,113 @@
 
 <div align="center">
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1200&color=FF7EDB&background=0A0E0C00&center=true&vCenter=true&width=650&lines=bavan%40cce%3A~%24+whoami;Computer+%26+Communication+Engineering+Student+%40+Amrita;Systems+%C2%B7+Embedded+%C2%B7+AI+%C2%B7+Software;ARM+Assembly+%C2%B7+Microcontrollers+%C2%B7+OS;Building+at+the+intersection+of+hardware+%26+code...)](https://github.com/bavanvrmk)
+[![Bavan · Computer and Communication Engineering at Amrita](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=1900&pause=1600&color=FF7EDB&background=0A0E0C00&center=true&vCenter=true&width=650&lines=bavan%40cce%3A~%24+whoami;Computer+%26+Communication+Engineering+Student+%40+Amrita;Systems+%C2%B7+Embedded+%C2%B7+AI+%C2%B7+Software;ARM+Assembly+%C2%B7+Microcontrollers+%C2%B7+OS;Building+at+the+intersection+of+hardware+%26+code...)](https://github.com/bavanvrmk)
 
-<br>
-
-[![Portfolio](https://img.shields.io/badge/PORTFOLIO-FF7EDB?style=for-the-badge&logo=googlechrome&logoColor=1A1330&labelColor=1A1330)](https://bavanvrmk.github.io/bavanvrmk/)
-[![GitHub](https://img.shields.io/badge/GITHUB-7C3AED?style=for-the-badge&logo=github&logoColor=white&labelColor=1A1330)](https://github.com/bavanvrmk?tab=repositories)
-[![LinkedIn](https://img.shields.io/badge/LINKEDIN-C026D3?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=1A1330)](https://www.linkedin.com/in/bavan-vijaya-raja-m-k-1a9319379/)
-
-<br><br>
-
-```text
-┌─[ SYS://CORE_TELEMETRY ]────────────────────────────────────────────────────┐
-│  ◈ IDENTITY: bavan@cce     │ ⬡ AFFILIATION: amrita.cbe │ ⌬ STATUS: NOMINAL │
-│  ◈ ARCH: ARM & Linux       │ ⬡ THEME: SYNTHWAVE_NEON   │ ⚡ UPTIME: 99.9%   │
-└─────────────────────────────────────────────────────────────────────────────┘
-```
+[![Portfolio](https://img.shields.io/badge/PORTFOLIO-FF7EDB?style=flat-square&logo=googlechrome&logoColor=100E29&labelColor=100E29)](https://bavanvrmk.github.io/bavanvrmk/)
+[![GitHub](https://img.shields.io/badge/GITHUB-8956DE?style=flat-square&logo=github&logoColor=white&labelColor=100E29)](https://github.com/bavanvrmk?tab=repositories)
+[![LinkedIn](https://img.shields.io/badge/LINKEDIN-246c99?style=flat-square)](https://www.linkedin.com/in/bavan-vijaya-raja-m-k-1a9319379/)
 
 </div>
 
----
+## `01` About me
 
-## `◈ 0x01 // ABOUT`
+I’m **Bavan**, a Computer & Communication Engineering student at **Amrita Vishwa Vidyapeetham, Coimbatore**. I like working on problems where timing matters. How do you spot a memory write without pausing a processor? How do you keep a room full of speakers in sync over Wi-Fi?
 
-I'm a **Computer & Communication Engineering** student at **Amrita Vishwa Vidyapeetham, Coimbatore**, interested in the places where hardware and software meet.
+I work with **ARM assembly, Verilog and microcontrollers**. My other interests include robotics, operating systems, algorithms and applied machine learning.
 
-Currently exploring:
-
-- ✦ Embedded systems & microcontrollers
-- ✦ ARM architecture & assembly
-- ✦ Operating systems
-- ✦ Data structures & algorithms
-- ✦ Artificial intelligence & machine learning
-- ✦ Robotics
-
-I enjoy building things that are not only functional, but also understandable — from low-level systems to applied AI.
-
----
-
-## `◈ 0x02 // TECH_MATRIX`
-
-```text
-┌──[ 0x02.0 // TECH_MATRIX ]─────────────────────────────────┐
-│ ◈ LANGUAGES   │ C · Python · ARM Assembly · Verilog        │
-├───────────────┼────────────────────────────────────────────┤
-│ ⬡ SYSTEMS     │ Embedded · Microcontrollers · OS           │
-├───────────────┼────────────────────────────────────────────┤
-│ ⌬ DATA / AI   │ Statistics · scikit-learn · ML             │
-├───────────────┼────────────────────────────────────────────┤
-│ ⬢ HARDWARE    │ Raspberry Pi · Embedded Interfacing        │
-├───────────────┼────────────────────────────────────────────┤
-│ ⚙ TOOLS       │ Git · Linux                                │
-└───────────────┴────────────────────────────────────────────┘
-```
+## `02` Tech matrix
 
 <div align="center">
 
-[![Skills](https://skillicons.dev/icons?i=c,cpp,py,linux,bash,git,raspberrypi,arduino,scikitlearn&theme=dark)](https://skillicons.dev)
+**Systems & hardware**<br>
+<img src="https://skillicons.dev/icons?i=c,cpp,raspberrypi,arduino,linux,bash&theme=dark&perline=6" width="324" alt="C · C++ · Raspberry Pi · Arduino · Linux · Bash" />
+<br><sub>C · C++ · Raspberry Pi · Arduino · Linux · Bash</sub>
+
+**Data & backend**<br>
+<img src="https://skillicons.dev/icons?i=py,pytorch,sklearn,fastapi,sqlite,nodejs&theme=dark&perline=6" width="324" alt="Python · PyTorch · scikit-learn · FastAPI · SQLite · Node.js" />
+<br><sub>Python · PyTorch · scikit-learn · FastAPI · SQLite · Node.js</sub>
+
+**Web & mobile**<br>
+<img src="https://skillicons.dev/icons?i=html,css,js,react,vite,kotlin&theme=dark&perline=6" width="324" alt="HTML · CSS · JavaScript · React · Vite · Kotlin" />
+<br><sub>HTML · CSS · JavaScript · React · Vite · Kotlin</sub>
+
+**Development tools**<br>
+<img src="https://skillicons.dev/icons?i=git,github,githubactions,gradle,powershell,dotnet&theme=dark&perline=6" width="324" alt="Git · GitHub · GitHub Actions · Gradle · PowerShell · .NET" />
+<br><sub>Git · GitHub · GitHub Actions · Gradle · PowerShell · .NET</sub>
 
 </div>
 
----
+## `03` On my workbench
 
-## `◈ 0x03 // ON MY WORKBENCH`
+### [Reeved](https://github.com/bavanvrmk/Reeved) · Multi-device audio
 
-### ◈ `[0x00] Reeved`
+Turn Windows and Android devices into surround speakers or sync YouTube playback across screens on the same local network.
 
-> **`// Windows · Android · Local networking`**<br>
-> Finds devices on a local network and keeps YouTube playback in sync across Windows and Android.<br>
-> [**Explore Reeved ↗**](https://github.com/bavanvrmk/Reeved)
+`Windows` `Android` `Audio sync` · [Download](https://bavanvrmk.github.io/Reeved/downloads.html)
 
----
+### [LiveWatch](https://github.com/bavanvrmk/livewatch) · Hardware debugging
 
-### ◈ `[0x01] LiveWatch`
+Pausing one core can make a race condition disappear. LiveWatch monitors memory writes on an FPGA and streams timestamped changes over UART while every core keeps running.
 
-> **`// Multicore debugging · Embedded Hardware · UART`**<br>
-> A plug-and-play open hardware watchpoint module for debugging multicore systems. Designed to passively observe memory-bus writes and stream timestamped variable changes to a host system.<br>
->
-> `✦ embedded` `✦ uart` `✦ debugging`<br>
->
-> [**➜ [ access repository ]**](https://github.com/bavanvrmk/livewatch)
+`Verilog` `FPGA` `UART`
 
----
+### e-Yantra PacBot · Maze navigation
 
-### ◈ `[0x02] E-Yantra PacBot`
+For the e-Yantra robotics competition, I worked on a micromouse-style robot that plans a route through a maze and uses PID control to stay on course.
 
-> **`// Robotics · Embedded C · PID · Path Planning`**<br>
-> A Pac-Man-inspired micromouse-style robot built for the **E-Yantra robotics competition**, focused on real-time maze navigation, motion control and path planning.<br>
->
-> `✦ robotics` `✦ pid` `✦ path-planning`<br>
->
+`Embedded C` `PID control` `Path planning`
 
----
+### [ArtisanWorkspace](https://github.com/bavanvrmk/ArtisanWorkspace) · Smart cataloging
 
-### ◈ `[0x03] ArtisanWorkspace · Smart Cataloging — SIH 2026`
+Built for Smart India Hackathon 2026, ArtisanWorkspace helps artisans turn photos and spoken descriptions in multiple languages into product listings with suggested prices.
 
-> **`// AI · Computer Vision · Voice · Smart Pricing`**<br>
-> An AI-driven platform designed to help artisans create digital product catalogs through image and multilingual voice input, with automated listing generation and intelligent pricing.<br>
->
-> `✦ ai` `✦ computer-vision` `✦ multilingual`<br>
->
-> [**➜ [ access repository ]**](https://github.com/bavanvrmk/ArtisanWorkspace)
+`React` `FastAPI` `SQLite` `Computer vision`
 
----
-
-## `◈ 0x04 // GITHUB_TELEMETRY`
+## `04` GitHub activity
 
 <div align="center">
 
 [![GitHub contributions over the past year, grouped by week](./skyline.svg)](https://github.com/bavanvrmk/bavanvrmk/actions/workflows/skyline.yml)
 
-Each tower is one week. The tallest week lights up in mint. [See how it’s drawn](./scripts/skyline.py) · [Check the daily refresh](https://github.com/bavanvrmk/bavanvrmk/actions/workflows/skyline.yml)
+Each tower represents a week. Mint marks the busiest week.
 
-<br><br>
+[See how it’s drawn](./scripts/skyline.py) · [Check the daily refresh](https://github.com/bavanvrmk/bavanvrmk/actions/workflows/skyline.yml)
+
+<br>
 
 <a href="https://github.com/bavanvrmk">
-  <img src="https://github-readme-stats.vercel.app/api?username=bavanvrmk&show_icons=true&hide_border=true&bg_color=1a1330&title_color=ff7edb&text_color=d9ccf5&icon_color=c084fc" height="165" alt="GitHub Stats" />
+  <img src="https://github-readme-stats.vercel.app/api?username=bavanvrmk&show_icons=true&hide_border=true&bg_color=100e29&title_color=ff7edb&text_color=d9ccf5&icon_color=72fce3" width="374" alt="GitHub Stats" />
 </a>
 <a href="https://github.com/bavanvrmk">
-  <img src="https://streak-stats.demolab.com/?user=bavanvrmk&hide_border=true&background=1a1330&ring=ff7edb&fire=ff7edb&currStreakLabel=d9ccf5&sideLabels=c084fc&currStreakNum=ff7edb&sideNums=d9ccf5&dates=8d7fb3" height="165" alt="GitHub Streak" />
+  <img src="https://streak-stats.demolab.com/?user=bavanvrmk&hide_border=true&background=100e29&ring=ff7edb&fire=ff7edb&currStreakLabel=d9ccf5&sideLabels=72fce3&currStreakNum=ff7edb&sideNums=d9ccf5&dates=b9a8da" width="396" alt="GitHub Streak" />
 </a>
 
-<br><br>
+<br>
 
 <a href="https://github.com/bavanvrmk">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=bavanvrmk&layout=compact&hide_border=true&bg_color=1a1330&title_color=ff7edb&text_color=d9ccf5" height="165" alt="Top Languages" />
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=bavanvrmk&layout=compact&hide_border=true&bg_color=100e29&title_color=ff7edb&text_color=d9ccf5" width="340" alt="Top Languages" />
 </a>
 
 </div>
 
----
+## `05` What I’m learning
 
-## `◈ 0x05 // CURRENT_PIPELINE`
+- **Operating systems** · Processes, scheduling and concurrency.
+- **Processor design** · ARM architecture and assembly.
+- **AI and statistics** · Training and evaluating models with PyTorch and scikit-learn.
 
-```text
-┌─[ 0x05 // /current ]───────────────────────────────────────┐
-│                                                            │
-├── ◈ → exploring a new domain                               │
-├── ◈ → learning Operating Systems                           │
-├── ◈ → working with Processor Designs                       │
-├── ◈ → experimenting with AI / ML                           │
-└── ◈ → building things that are actually useful             │
-└────────────────────────────────────────────────────────────┘
-```
-
----
-
-## `◈ 0x06 // I/O_CHANNELS`
-
-[GitHub](https://github.com/bavanvrmk) · [Portfolio](https://bavanvrmk.github.io/bavanvrmk/) · [LinkedIn](https://www.linkedin.com/in/bavan-vijaya-raja-m-k-1a9319379/) · [All repositories](https://github.com/bavanvrmk?tab=repositories)
+## `06` Connect
 
 <div align="center">
 
-### `bavan@cce:~$ exit_ 0`
+[GitHub](https://github.com/bavanvrmk) · [Portfolio](https://bavanvrmk.github.io/bavanvrmk/) · [LinkedIn](https://www.linkedin.com/in/bavan-vijaya-raja-m-k-1a9319379/) · [All repositories](https://github.com/bavanvrmk?tab=repositories)
+
+`bavan@cce:~$ exit 0`
 
 *Living life to its fullest.*
 
 <br>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=1a1330&customColorList=1a1330,2b1f4a,7c3aed,c026d3,ff7edb&height=100&section=footer" width="100%" alt="Footer Wave" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=100e29&customColorList=100e29,2b1f4a,7c3aed,c026d3,ff7edb&height=100&section=footer" width="100%" alt="Footer Wave" />
 
 </div>
