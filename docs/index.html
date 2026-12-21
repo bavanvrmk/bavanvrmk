@@ -10,8 +10,8 @@
   <meta property="og:image" content="https://bavanvrmk.github.io/bavanvrmk/lab.webp">
   <link rel="icon" href="favicon.svg">
   <link rel="preload" href="space.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=6">
-  <script src="swarm.js?v=6" defer></script>
+  <link rel="stylesheet" href="style.css?v=7">
+  <script src="swarm.js?v=7" defer></script>
 </head>
 <body id="top">
   <a href="#main" class="skip">Skip to content</a>
@@ -40,7 +40,6 @@
             <a href="https://www.linkedin.com/in/bavan-vijaya-raja-m-k-1a9319379/">LinkedIn <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
           </div>
         </div>
-        <button id="play" class="mono" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="m3 1 11 7L3 15z"/></svg>Play build</button>
       </div>
     </section>
     <section class="wrap block" id="work" aria-labelledby="projects">
@@ -105,10 +104,7 @@
       <div class="credits"><span>Cursor animation inspired by <a href="https://github.com/DhvanilPatel/swarm-cursors">Swarm Rebuild</a> and <a href="https://califa.github.io/swarm-site/">Joel Califa’s Swarm</a>.</span><a href="#top">Back to top <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></a></div>
     </div>
   </footer>
-  <div id="controls" hidden>
-    <button id="speed" aria-label="Animation speed">1×</button>
-    <button id="tour" aria-pressed="false">Tour</button>
-    <button id="stop">End build</button>
-  </div>
+  <div id="swarm-layer" aria-hidden="true"></div>
+  <div class="swarm-controls" hidden><button id="swarm-toggle" class="swarm-orb" type="button" aria-label="Animation controls" aria-expanded="false" aria-controls="swarm-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3 20 15l-7 1-3 6z" fill="currentColor"/><circle cx="19" cy="5" r="2" fill="#8be0c5"/></svg></button><div id="swarm-panel" class="swarm-panel" inert aria-hidden="true"><div class="build-progress" aria-hidden="true"></div><span class="live-dot"></span><span id="swarm-status" role="status">Ready to build</span><button id="replay" type="button">Replay build</button><button id="tour" type="button" aria-pressed="false">Tour</button><button id="speed" type="button" aria-label="Build speed">1×</button><button id="skip" type="button" hidden>Go live</button></div></div>
 </body>
 </html>
