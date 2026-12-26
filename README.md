@@ -1,8 +1,8 @@
-![Bavan Vijaya Raja M K — Embedded systems, robotics and applied AI](./assets/banner.svg)
+![Bavan Vijaya Raja M K — I build tools for everyday life with software and AI.](./assets/banner.svg)
 
 <div align="center">
 
-[![Bavan · Computer and Communication Engineering at Amrita](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=1900&pause=1600&color=FF7EDB&background=0A0E0C00&center=true&vCenter=true&width=650&lines=bavan%40cce%3A~%24+whoami;Computer+%26+Communication+Engineering+Student+%40+Amrita;Systems+%C2%B7+Embedded+%C2%B7+AI+%C2%B7+Software;ARM+Assembly+%C2%B7+Microcontrollers+%C2%B7+OS;Building+at+the+intersection+of+hardware+%26+code...)](https://github.com/bavanvrmk)
+[![Bavan · Computer and Communication Engineering at Amrita](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=1900&pause=1600&color=FF7EDB&background=0A0E0C00&center=true&vCenter=true&width=650&lines=bavan%40cce%3A~%24+whoami;Software+%C2%B7+Applied+AI+%C2%B7+Embedded+systems;Computer+%26+Communication+Engineering+%40+Amrita)](https://github.com/bavanvrmk)
 
 [![Portfolio](https://img.shields.io/badge/PORTFOLIO-FF7EDB?style=flat-square&logo=googlechrome&logoColor=100E29&labelColor=100E29)](https://bavanvrmk.github.io/bavanvrmk/)
 [![GitHub](https://img.shields.io/badge/GITHUB-8956DE?style=flat-square&logo=github&logoColor=white&labelColor=100E29)](https://github.com/bavanvrmk?tab=repositories)
@@ -10,41 +10,31 @@
 
 </div>
 
-## `01` About me
+I’m **Bavan Vijaya Raja M K**. My favorite hobby is turning little everyday frustrations into tools I actually use. That’s how I ended up building a trip expense tracker and a way to play music across phones and laptops in sync.
 
-I’m **Bavan**, a Computer & Communication Engineering student at **Amrita Vishwa Vidyapeetham, Coimbatore**. I like working on problems where timing matters. How do you spot a memory write without pausing a processor? How do you keep a room full of speakers in sync over Wi-Fi?
+I study Computer & Communication Engineering at **Amrita Vishwa Vidyapeetham, Coimbatore**. I build **software**, experiment with **AI**, and work with ARM assembly and Verilog when a project takes me closer to the hardware.
 
-I work with **ARM assembly, Verilog and microcontrollers**. My other interests include robotics, operating systems, algorithms and applied machine learning.
+## `01` Everyday tools
 
-## `02` Tech matrix
+### [TapTransfer](https://github.com/bavanvrmk/TapTransfer) · Splitting a trip bill
 
-<div align="center">
+Keep one shared ledger for a trip, split expenses and tap two Android phones together to share a UPI payment request.
 
-**Systems & hardware**<br>
-<img src="https://skillicons.dev/icons?i=c,cpp,raspberrypi,arduino,linux,bash&theme=dark&perline=6" width="324" alt="C · C++ · Raspberry Pi · Arduino · Linux · Bash" />
-<br><sub>C · C++ · Raspberry Pi · Arduino · Linux · Bash</sub>
-
-**Data & backend**<br>
-<img src="https://skillicons.dev/icons?i=py,pytorch,sklearn,fastapi,sqlite,nodejs&theme=dark&perline=6" width="324" alt="Python · PyTorch · scikit-learn · FastAPI · SQLite · Node.js" />
-<br><sub>Python · PyTorch · scikit-learn · FastAPI · SQLite · Node.js</sub>
-
-**Web & mobile**<br>
-<img src="https://skillicons.dev/icons?i=html,css,js,react,vite,kotlin&theme=dark&perline=6" width="324" alt="HTML · CSS · JavaScript · React · Vite · Kotlin" />
-<br><sub>HTML · CSS · JavaScript · React · Vite · Kotlin</sub>
-
-**Development tools**<br>
-<img src="https://skillicons.dev/icons?i=git,github,githubactions,gradle,powershell,dotnet&theme=dark&perline=6" width="324" alt="Git · GitHub · GitHub Actions · Gradle · PowerShell · .NET" />
-<br><sub>Git · GitHub · GitHub Actions · Gradle · PowerShell · .NET</sub>
-
-</div>
-
-## `03` On my workbench
+`Kotlin` `Android` `Jetpack Compose`
 
 ### [Reeved](https://github.com/bavanvrmk/Reeved) · Multi-device audio
 
 Turn Windows and Android devices into surround speakers or sync YouTube playback across screens on the same local network.
 
 `Windows` `Android` `Audio sync` · [Download](https://bavanvrmk.github.io/Reeved/downloads.html)
+
+### [ArtisanWorkspace](https://github.com/bavanvrmk/ArtisanWorkspace) · AI for product listings
+
+Built for Smart India Hackathon 2026, ArtisanWorkspace helps artisans turn photos and spoken descriptions in multiple languages into product listings with suggested prices.
+
+`React` `FastAPI` `SQLite` `Computer vision`
+
+## `02` From the lab
 
 ### [LiveWatch](https://github.com/bavanvrmk/livewatch) · Hardware debugging
 
@@ -58,11 +48,27 @@ For the e-Yantra robotics competition, I worked on a micromouse-style robot that
 
 `Embedded C` `PID control` `Path planning`
 
-### [ArtisanWorkspace](https://github.com/bavanvrmk/ArtisanWorkspace) · Smart cataloging
+## `03` What I work with
 
-Built for Smart India Hackathon 2026, ArtisanWorkspace helps artisans turn photos and spoken descriptions in multiple languages into product listings with suggested prices.
+<div align="center">
 
-`React` `FastAPI` `SQLite` `Computer vision`
+**Web & mobile**<br>
+<img src="https://skillicons.dev/icons?i=html,css,js,react,vite,kotlin&theme=dark&perline=6" width="324" alt="HTML · CSS · JavaScript · React · Vite · Kotlin" />
+<br><sub>HTML · CSS · JavaScript · React · Vite · Kotlin</sub>
+
+**AI & backend**<br>
+<img src="https://skillicons.dev/icons?i=py,pytorch,sklearn,fastapi,sqlite,nodejs&theme=dark&perline=6" width="324" alt="Python · PyTorch · scikit-learn · FastAPI · SQLite · Node.js" />
+<br><sub>Python · PyTorch · scikit-learn · FastAPI · SQLite · Node.js</sub>
+
+**Systems & hardware**<br>
+<img src="https://skillicons.dev/icons?i=c,cpp,raspberrypi,arduino,linux,bash&theme=dark&perline=6" width="324" alt="C · C++ · Raspberry Pi · Arduino · Linux · Bash" />
+<br><sub>C · C++ · Raspberry Pi · Arduino · Linux · Bash</sub>
+
+**Development tools**<br>
+<img src="https://skillicons.dev/icons?i=git,github,githubactions,gradle,powershell,dotnet&theme=dark&perline=6" width="324" alt="Git · GitHub · GitHub Actions · Gradle · PowerShell · .NET" />
+<br><sub>Git · GitHub · GitHub Actions · Gradle · PowerShell · .NET</sub>
+
+</div>
 
 ## `04` GitHub activity
 

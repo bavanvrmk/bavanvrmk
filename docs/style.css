@@ -49,12 +49,14 @@ nav a:hover:after{transform:scaleX(1)}
 time{font-variant-numeric:tabular-nums;color:var(--soft)}
 time:not(:empty){border-left:1px solid #4a4c5e;padding-left:12px}
 h1,h2,h3{line-height:1.04;letter-spacing:-.04em;text-wrap:balance}
-h1{font-size:clamp(58px,6.05vw,100px);margin:24px 0}
-h1 > span[aria-hidden]{color:var(--mint);display:inline-block;transform:translate(.06em,-.12em)}
+h1{font-size:min(5.15vw,79px);margin:24px 0}
+h1 em{font-style:normal;color:var(--mint)}
+.intro strong{font-weight:600;color:var(--ink)}
+.lab-title{margin:clamp(52px,6vw,88px) 0 28px}
 p{color:#c9cade;font-size:clamp(17px,1.4vw,21px);line-height:1.6;font-weight:400;text-wrap:pretty}
-.intro p{max-width:23em;width:94%}
+.intro p{max-width:22em;width:93%}
 .links{gap:32px;flex-wrap:wrap}
-.intro .links{margin-top:36px}
+.intro .links{margin-top:28px}
 .primary{background:var(--mint);color:var(--night);padding:0 24px;min-height:52px;font-weight:700;gap:20px;border-radius:7px;transition:transform .2s var(--ease)}
 .primary:hover{color:var(--night);background:#aeffe3}
 .primary:hover .arrow{transform:translateY(3px)}
@@ -93,7 +95,8 @@ footer{background:#0f1122;padding-bottom:max(24px,env(safe-area-inset-bottom))}
 @media(max-width:1050px){
   :root{--gap:5vw}
   .intro{width:54%}
-  .intro p{width:84%}
+  h1{font-size:6vw}
+  .intro p{width:85%}
   .scene img{object-position:52% center}
   .scene:after{background:linear-gradient(90deg,#07091a 18%,#07091aea 40%,transparent 68%)}
 }
@@ -109,7 +112,7 @@ footer{background:#0f1122;padding-bottom:max(24px,env(safe-area-inset-bottom))}
   .scene:after{background:linear-gradient(#07091a,transparent 22%)}
   .intro{width:100%}
   .intro p{width:100%;max-width:30em}
-  h1{font-size:clamp(44px,12.4vw,80px);margin:20px 0}
+  h1{font-size:min(11.5vw,74px);margin:20px 0}
   .intro .links{margin-top:24px}
   .bio{grid-template-columns:1fr;gap:24px}
   .heading{margin-bottom:20px}
@@ -161,7 +164,7 @@ figure>a{position:relative}
 
 #swarm-layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:40;contain:strict}
 .cursor,.build-outline,.guide-x,.guide-y{position:absolute;top:0;left:0;will-change:transform}
-.cursor{z-index:2;transition:opacity .2s;filter:drop-shadow(0 1px 1.5px #020312bf)}
+.cursor{z-index:2;transition:opacity .2s}
 .cursor svg{display:block;width:20px;height:20px}
 .cursor span{
   position:absolute;top:17px;left:14px;padding:2px 6px;

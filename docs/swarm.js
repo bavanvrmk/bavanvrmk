@@ -110,7 +110,7 @@ document.addEventListener('keydown', event => {
     tourButton.setAttribute('aria-pressed',String(tour));
   }
   function restore(job) {
-    if (job.kind === 'paint') return;
+    if (job.kind === 'paint') { job.cells = null; return; }
     job.el.style.opacity = '';
     job.el.style.clipPath = '';
     job.texts?.forEach(({node,host}) => host.replaceWith(node));
@@ -137,24 +137,78 @@ document.addEventListener('keydown', event => {
     announce('Build complete');
   }
 
-  // The image stays at native CSS resolution. A small opaque canvas covers
-  // the unfinished area, so erasing a cell exposes the actual responsive art.
+  // A continuous stroke through each region, with slower, rounded reversals.
+  // Use the same curve for the brush and pointer so they agree at any frame rate.
+  function brushPoint(part,t) {
+    const across = part%2 === 0;
+    const phase = t*Math.PI*8 + .18*Math.sin(6*Math.PI*t);
+    const sweep = .5-.49*Math.cos(phase);
+    const drift = .035*Math.sin(phase*1.5+part)*Math.sin(Math.PI*t);
+    const advance = .02+.96*t+drift;
+    const u = across ? sweep : advance;
+    const v = across ? advance : sweep;
+    return warp(part%3 + (part%3===1 ? 1-u : u), Math.floor(part/3) + (part<3 ? v : 1-v));
+  }
+
+  // Shared, gently winding boundaries let the six brushes meet without seams.
+  function warp(x,y) {
+    const px = x+.085*Math.sin(7*y)*Math.sin(Math.PI*x/3);
+    const py = y+.08*Math.sin(6*px)*Math.sin(Math.PI*y/2);
+    return {x:px,y:py};
+  }
+
+  // Rasterize the strokes once, recording the closest pass to each cell.
+  // The center of a stroke appears first, then its irregular, feathered edge.
+  const strokeCache = new Map();
+  function brushCells(part,size) {
+    const key = size*6+part;
+    if (strokeCache.has(key)) return strokeCache.get(key);
+    const cells = [];
+    const samples = 320;
+    const path = Array.from({length:samples+1},(_,i)=>brushPoint(part,i/samples));
+    const margin = Math.ceil(size*.09);
+    const ox = part%3*size, oy = Math.floor(part/3)*size;
+    for (let y=Math.max(0,oy-margin);y<Math.min(2*size,oy+size+margin);y++) {
+      for (let x=Math.max(0,ox-margin);x<Math.min(3*size,ox+size+margin);x++) {
+        const u = (x+.5)/size, v = (y+.5)/size;
+        const row = v < warp(u,1).y ? 0 : 1;
+        const col = u < warp(1,v).x ? 0 : u < warp(2,v).x ? 1 : 2;
+        if (row*3+col !== part) continue;
+        let best = Infinity, nearest = 0;
+        for (let i=0;i<path.length;i++) {
+          const dx = path[i].x-u, dy = path[i].y-v;
+          const distance = dx*dx+dy*dy;
+          if (distance < best) {
+            best = distance;
+            nearest = i;
+          }
+        }
+        const grain = ((x*97 ^ y*193 ^ x*y*11) & 255)/255;
+        const delay = Math.sqrt(best)*(.13+.19*grain);
+        cells.push({x,y,at:nearest/samples*.93+delay});
+      }
+    }
+    cells.sort((a,b)=>a.at-b.at);
+    strokeCache.set(key,cells);
+    return cells;
+  }
+
   function createArt() {
     resetCamera();
     const canvas = document.createElement('canvas');
     canvas.setAttribute('aria-hidden','true');
-    const columns = 33, rows = 18, cell = 8;
-    canvas.width = columns*cell;
-    canvas.height = rows*cell;
-    const ctx = canvas.getContext('2d');
+    const edge = innerWidth <= 800 ? 0 : .25;
+    const size = innerWidth <= 800 ? 42 : 64;
+    canvas.width = size*3;
+    canvas.height = size*2;
+    const ctx = canvas.getContext('2d',{willReadFrequently:true});
     if (!ctx) return;
     ctx.fillStyle = '#07091a';
     ctx.fillRect(0,0,canvas.width,canvas.height);
-    const edge = innerWidth <= 800 ? 0 : .32;
     canvas.style.left = edge*100+'%';
     canvas.style.width = (1-edge)*100+'%';
     $('.scene').append(canvas);
-    art = {canvas,ctx,remaining:6,ready:image.complete};
+    art = {canvas,ctx,remaining:6,ready:image.complete,queue:[],size};
     if (!art.ready) {
       const onReady = () => {
         if (art?.canvas !== canvas) return;
@@ -164,60 +218,32 @@ document.addEventListener('keydown', event => {
       image.addEventListener('load',onReady,{once:true});
       image.addEventListener('error',onReady,{once:true});
     }
-    // Each route crosses three bands of three patches. Odd patch dimensions
-    // keep consecutive cells adjacent, including at the turns between bands.
     for (const part of [1,3,5,0,4,2]) {
-      const path = [];
-      for (let band=0;band<3;band++) {
-        for (const [patch,left,width] of [[0,0,3],[1,3,5],[2,8,3]]) {
-          for (let k=0;k<width*3;k++) {
-            const vertical = (part+band+patch)%2;
-            const line = Math.floor(k/(vertical ? 3 : width));
-            const dx = vertical ? line : line%2 ? width-1-k%width : k%width;
-            const dy = vertical ? (line%2 ? 2-k%3 : k%3) : line;
-            const col = left+dx;
-            const row = band*3+(patch%2 ? 2-dy : dy);
-            const x = part%3*11+((band+part)%2 ? 10-col : col);
-            const y = part<3 ? row : rows/2-1-row;
-            path.push({x:x*cell,y:y*cell});
-          }
-        }
-      }
-      jobs.push({el:canvas,kind:'paint',duration:3850+part*68,path,painted:0});
+      const job = {el:canvas,kind:'paint',duration:4540+part*96,part,painted:0,settled:0};
+      art.queue.push(job);
+      jobs.push(job);
     }
   }
+
   function paint(job,agent,p,r) {
-    const {path} = job;
-    const phase = p===1 ? path.length : clamp((p-.07)/.93)*path.length;
-    const index = Math.min(path.length-1,Math.floor(phase));
-    const tile = path[index];
-    const next = path[index+1] || tile;
-    // Fill every missed cell even when a frame is delayed or playback is sped up.
-    while (job.painted < Math.floor(phase)) {
-      const item = path[job.painted++];
-      art.ctx.clearRect(item.x,item.y,8,8);
+    const {ctx} = art;
+    const {cells,part} = job;
+    // Ease in and out of each pass without stopping the brush mid-stroke.
+    const phase = p-.055*Math.sin(2*Math.PI*p);
+    const tip = brushPoint(part,clamp(phase/.93));
+    ctx.fillStyle = agent.color+'40';
+    while (job.painted<cells.length && (p===1 || cells[job.painted].at<=phase)) {
+      const {x,y} = cells[job.painted++];
+      ctx.clearRect(x,y,1,1);
+      ctx.fillRect(x,y,1,1);
     }
-    const t = phase-index;
-    if (phase>0 && phase<path.length) {
-      const {ctx} = art;
-      ctx.clearRect(tile.x,tile.y,8,8);
-      ctx.fillStyle = agent.color+'33';
-      ctx.fillRect(tile.x,tile.y,8,8);
-      // Leave a few unpainted pixels at the brush's leading edge.
-      ctx.fillStyle = '#07091a';
-      for (let n=Math.floor(t*16);n<16;n++) {
-        const pos = (n*7+index)%16;
-        ctx.fillRect(tile.x+2*(pos%4),tile.y+2*Math.floor(pos/4),2,2);
-      }
+    while (job.settled<job.painted && (p===1 || cells[job.settled].at<phase-.012)) {
+      const {x,y} = cells[job.settled++];
+      ctx.clearRect(x,y,1,1);
     }
-    // Round each corner with a quadratic arc between edge midpoints.
-    const prev = path[index-1] || tile;
-    const curve = key => tile[key]+4 + (prev[key]-tile[key])*(1-t)**2/2 +
-      (next[key]-tile[key])*t*t/2;
-    const x = r.left + curve('x')*r.width/art.canvas.width;
-    const y = r.top + curve('y')*r.height/art.canvas.height;
-    return {x,y};
+    return {x:r.left+tip.x*r.width/3,y:r.top+tip.y*r.height/2};
   }
+
 
   function addJob(el,kind,duration) {
     jobs.push({el,kind,duration});
@@ -275,7 +301,7 @@ document.addEventListener('keydown', event => {
     label.className = 'measurement';
     box.append(label);
     const angle = i*Math.PI/3;
-    return {cursor,box,label,color,gx:item('guide-x'),gy:item('guide-y'),
+    return {cursor,box,label,color,index:i,gx:item('guide-x'),gy:item('guide-y'),
       x:innerWidth/2+Math.cos(angle)*24, y:innerHeight/2+Math.sin(angle)*24};
   }
 
@@ -285,7 +311,7 @@ document.addEventListener('keydown', event => {
       if (job.done) continue;
       const r = job.el.getBoundingClientRect();
       job.rect = {left:r.left,top:r.top+scrollY,width:r.width,height:r.height};
-      if (job.chars) job.carets = job.chars.map(char => {
+      if (job.chars && !job.carets) job.carets = job.chars.map(char => {
         const c = char.getBoundingClientRect();
         return {x:c.right,y:c.bottom+scrollY};
       });
@@ -294,7 +320,7 @@ document.addEventListener('keydown', event => {
   }
   function eligible(job) {
     if (job.done || job.assigned) return false;
-    if (job.kind==='paint' && !art.ready) return false;
+    if (job.kind==='paint' && (!art.ready || !job.cells)) return false;
     const r = job.rect;
     return r.top < scrollY+innerHeight-30 && r.top+r.height > scrollY;
   }
@@ -339,7 +365,14 @@ document.addEventListener('keydown', event => {
   function assign(agent,job) {
     agent.job = job;
     job.assigned = true;
-    job.begin = clock;
+    const r = job.rect;
+    const tip = job.kind === 'paint' ? brushPoint(job.part,0) : {x:0,y:0};
+    const dx = r.left+tip.x*r.width/3-agent.x;
+    const dy = r.top+tip.y*r.height/2-scrollY-agent.y;
+    const distance = Math.hypot(dx,dy);
+    job.travel = 120+Math.min(290,distance*.44)+agent.index*12;
+    job.bend = Math.min(78,distance*.18)*(agent.index%2 ? 1 : -1);
+    job.begin = clock+job.travel;
     job.fromX = agent.x;
     job.fromY = agent.y;
     agent.cursor.classList.toggle('paint',job.kind==='paint');
@@ -359,7 +392,7 @@ document.addEventListener('keydown', event => {
     const reveal = clamp((p-.24)/.76);
     const typing = job.kind==='text';
     const city = job.kind==='skyline';
-    box.hidden = city;
+    box.hidden = city || p===0;
     box.classList.toggle('typing',typing && p>.24);
     box.style.transform = move(r.left,r.top)+' scale('+draw+')';
     label.hidden = draw<.75 || innerWidth<500;
@@ -367,18 +400,23 @@ document.addEventListener('keydown', event => {
       label.textContent += typing?' / TYPE':' / FILL';
       job.labeled = true;
     }
-    gx.hidden = gy.hidden = city || p>.25;
+    gx.hidden = gy.hidden = city || p===0 || p>.25;
     if (!gx.hidden) {
       gx.style.transform = move(0,r.top);
       gy.style.transform = move(r.left,0);
     }
     let x = r.left+r.width*draw, y = r.top+r.height*draw;
     if (typing) {
-      const count = Math.floor(reveal*job.chars.length);
+      // Small variations in typing cadence keep the agents out of lockstep.
+      const typed = reveal-.012*Math.sin(reveal*Math.PI*6);
+      const count = Math.floor(typed*job.chars.length);
       while (job.visible<count) job.chars[job.visible++].style.opacity='1';
-      if (count) {
-        x = job.carets[count-1].x;
-        y = job.carets[count-1].y-scrollY;
+      // Follow the baseline and ease back to the next line, without
+      // racing to the opposite corner of the text box before typing.
+      const caret = job.carets[Math.max(0,count-1)];
+      if (caret) {
+        x = count ? caret.x : r.left;
+        y = caret.y-scrollY;
       }
     } else if (city) {
       job.el.style.transform = 'scaleY('+(1-reveal)+')';
@@ -387,6 +425,8 @@ document.addEventListener('keydown', event => {
     } else {
       job.el.style.opacity = '1';
       job.el.style.clipPath = 'inset('+(1-smooth(reveal))*100+'% 0 0 0)';
+      x = r.left+r.width*smooth(reveal);
+      y = r.top+r.height*(1-smooth(reveal));
     }
     return {x,y};
   }
@@ -406,11 +446,21 @@ document.addEventListener('keydown', event => {
       const r = {...job.rect,top:job.rect.top-scrollY};
       const painting = job.kind==='paint';
       const target = painting ? paint(job,agent,p,r) : draw(job,agent,p,r);
-      // Fly to the start of each path, then lock the tip directly to the brush.
-      const flight = smooth(clamp((clock-job.begin)/(painting?job.duration*.07:160)));
-      const follow = painting ? 1 : 1-Math.exp(-dt/55);
-      agent.x += (job.fromX+(target.x-job.fromX)*flight-agent.x)*follow;
-      agent.y += (job.fromY+(target.y-job.fromY)*flight-agent.y)*follow;
+      // Approach along a shallow arc, then track the actual brush tip.
+      const flight = smooth(clamp(1+(clock-job.begin)/job.travel));
+      if (flight<1) {
+        const dx = target.x-job.fromX, dy = target.y-job.fromY;
+        const bend = 4*flight*(1-flight)*job.bend/Math.max(1,Math.hypot(dx,dy));
+        agent.x = job.fromX+dx*flight-dy*bend;
+        agent.y = job.fromY+dy*flight+dx*bend;
+      } else if (painting) {
+        agent.x = target.x;
+        agent.y = target.y;
+      } else {
+        const follow = 1-Math.exp(-dt/48);
+        agent.x += (target.x-agent.x)*follow;
+        agent.y += (target.y-agent.y)*follow;
+      }
       cursor.style.opacity = '1';
       cursor.classList.toggle('flip',agent.x>innerWidth-108);
       if (p===1) {
@@ -437,7 +487,13 @@ document.addEventListener('keydown', event => {
     frame = 0;
     if (!running) return;
     try {
-      const dt = Math.min(90,now-last)*speed;
+      // Spread planning over the opening orbit, and avoid big jumps after
+      // a stalled frame (for example, while the browser decodes the art).
+      if (art?.queue.length) {
+        const job = art.queue.shift();
+        job.cells = brushCells(job.part,art.size);
+      }
+      const dt = Math.min(40,now-last)*speed;
       last = now;
       clock += dt;
       if (measuring) measure();
@@ -453,7 +509,7 @@ document.addEventListener('keydown', event => {
       agents.forEach((a,i) => update(a,i,dt));
       if (completed===jobs.length) return finish();
       const active = agents.filter(a => a.job);
-      const partial = active.reduce((sum,{job})=>sum+(clock-job.begin)/job.duration,0);
+      const partial = active.reduce((sum,{job})=>sum+clamp((clock-job.begin)/job.duration),0);
       progress((completed+partial)/jobs.length);
       if (clock>=intro) {
         announce(active.some(a=>a.job.kind==='paint')?'Painting workbench':
@@ -549,7 +605,10 @@ document.addEventListener('keydown', event => {
   });
   document.addEventListener('visibilitychange',()=>{if (document.hidden) finish();});
   motion.addEventListener('change',finish);
-  document.fonts.ready.then(()=>{measuring = true;});
+  document.fonts.ready.then(()=>{
+    for (const job of jobs) job.carets = null;
+    measuring = true;
+  });
   setPanel(false);
   if (location.hash && location.hash!=='#top') finish();
   else if (document.hidden) document.addEventListener('visibilitychange',start,{once:true});

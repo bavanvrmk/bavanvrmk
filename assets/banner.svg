@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 320" width="1120" height="320" role="img" aria-labelledby="title">
-<title id="title">Bavan Vijaya Raja M K — Embedded systems, robotics and applied AI</title>
+<title id="title">Bavan Vijaya Raja M K — Software, AI and tools for everyday life</title>
 <defs>
   <linearGradient id="sky" x2="0" y2="1">
     <stop stop-color="#0e102b"/><stop offset=".58" stop-color="#42217c"/><stop offset="1" stop-color="#ff508f"/>
@@ -33,11 +33,12 @@
 </g>
 <path d="M795 236H944" stroke="#ff95bc" stroke-width="3"/>
 <path fill="url(#night)" d="M0 0h1120v320H0z"/>
-<g font-family="Consolas,monospace" font-size="18" fill="#71f9e2">
-  <text x="53" y="74" letter-spacing="2">@bavanvrmk</text>
-  <text x="50" y="154" font-family="Arial,sans-serif" font-size="55" font-weight="700" letter-spacing="-1.8" fill="#fff8ff">Bavan Vijaya Raja M K</text>
-  <text x="53" y="201" font-family="Arial,sans-serif" font-size="25" fill="#e2d6ff">Embedded systems · Robotics · Applied AI</text>
-  <path d="M53 256h68v-19h29v19h41v-19h29v19h84" fill="none" stroke="#71f9e2" stroke-width="3"/>
-  <circle cx="304" cy="256" r="4"/>
+<g font-family="Arial,sans-serif" fill="#fff8ff">
+  <text x="53" y="63" font-family="Consolas,monospace" font-size="21" fill="#80f7ce">Bavan Vijaya Raja M K</text>
+  <g font-size="62" font-weight="700" letter-spacing="-2">
+    <text x="50" y="143">I build tools for</text>
+    <text x="50" y="208" fill="#80f7ce">everyday life.</text>
+  </g>
+  <text x="53" y="268" font-size="23" fill="#e2d6ff">Software · Applied AI · Embedded systems</text>
 </g>
 </svg>

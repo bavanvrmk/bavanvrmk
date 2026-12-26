@@ -33,4 +33,11 @@
   <path fill="#212341" d="M7 10h16v7H7z"/>
   <path fill="#70ffdb" d="M10 11h3v5h-3zm7 0h3v5h-3z"/>
   <path fill="#ff9378" d="M13 1h4v4h-4z"/>
-</g></svg>
+</g><g id="p5">
+  <path fill="#69d8c4" d="M1 3h12v20H1z"/>
+  <path fill="#9780ee" d="M17 1h12v20H17z"/>
+  <path fill="#171735" d="M3 5h8v14H3zM19 3h8v14h-8z"/>
+  <path fill="#b1ffe3" d="M6 20h2v2H6zm16-2h2v2h-2z"/>
+  <path fill="#ffcf75" d="M6 10h12V7h2v2h2v2h2v2h-2v2h-2v2h-2v-4H6z"/>
+</g>
+</svg>
