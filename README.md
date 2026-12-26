@@ -1,4 +1,4 @@
-![Bavan Vijaya Raja M K — I build tools for everyday life with software and AI.](./assets/banner.svg)
+![Bavan Vijaya Raja M K — I build the tools I wish existed.](./assets/banner.svg)
 
 <div align="center">
 
@@ -10,9 +10,9 @@
 
 </div>
 
-I’m **Bavan Vijaya Raja M K**. My favorite hobby is turning little everyday frustrations into tools I actually use. That’s how I ended up building a trip expense tracker and a way to play music across phones and laptops in sync.
+I’m **Bavan Vijaya Raja M K**. Building useful software is my favorite hobby. I experiment with AI, explore how computers work, and turn everyday inconveniences into tools anyone can use.
 
-I study Computer & Communication Engineering at **Amrita Vishwa Vidyapeetham, Coimbatore**. I build **software**, experiment with **AI**, and work with ARM assembly and Verilog when a project takes me closer to the hardware.
+I study Computer & Communication Engineering at **Amrita Vishwa Vidyapeetham, Coimbatore**. I also work with ARM assembly and Verilog when a project takes me closer to the hardware.
 
 ## `01` Everyday tools
 

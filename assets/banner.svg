@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 320" width="1120" height="320" role="img" aria-labelledby="title">
-<title id="title">Bavan Vijaya Raja M K — Software, AI and tools for everyday life</title>
+<title id="title">Bavan Vijaya Raja M K — I build the tools I wish existed.</title>
 <defs>
   <linearGradient id="sky" x2="0" y2="1">
     <stop stop-color="#0e102b"/><stop offset=".58" stop-color="#42217c"/><stop offset="1" stop-color="#ff508f"/>
@@ -36,8 +36,8 @@
 <g font-family="Arial,sans-serif" fill="#fff8ff">
   <text x="53" y="63" font-family="Consolas,monospace" font-size="21" fill="#80f7ce">Bavan Vijaya Raja M K</text>
   <g font-size="62" font-weight="700" letter-spacing="-2">
-    <text x="50" y="143">I build tools for</text>
-    <text x="50" y="208" fill="#80f7ce">everyday life.</text>
+    <text x="50" y="143">I build the tools</text>
+    <text x="50" y="208" fill="#80f7ce">I wish existed.</text>
   </g>
   <text x="53" y="268" font-size="23" fill="#e2d6ff">Software · Applied AI · Embedded systems</text>
 </g>
