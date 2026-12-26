@@ -39,9 +39,21 @@ nav a:hover:after{transform:scaleX(1)}
 .github:before{content:"";position:absolute;left:-1.5vw;height:18px;border-left:1px solid #45465b}
 #menu{display:none}
 .hero{position:relative;isolation:isolate;background:#07091a;border-block:1px solid var(--line)}
-.scene{position:absolute;inset:0;overflow:hidden;z-index:-1}
+.scene{position:absolute;inset:0;overflow:hidden}
+.desk{position:absolute;inset:0}
+.desk-bot{
+  position:absolute;z-index:1;left:42%;top:90%;width:clamp(100px,11vw,200px);
+  aspect-ratio:1;transform:translate(-50%,-84%);border-radius:18%
+}
+.desk-bot canvas{
+  position:absolute;width:160%;height:130%;left:-30%;top:-26%;
+  pointer-events:none;image-rendering:pixelated
+}
+.desk-bot:disabled{pointer-events:none}
+.hero .wrap{pointer-events:none}
+.intro :is(.location,h1,p,a){pointer-events:auto}
 .scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:63% 50%}
-.scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07091a 0%,#07091ae6 25%,#07091a88 39%,transparent 55%)}
+.desk:after{content:"";pointer-events:none;position:absolute;inset:0;background:linear-gradient(90deg,#07091a 0%,#07091ae6 25%,#07091a88 39%,transparent 55%)}
 .hero .wrap{position:relative;display:flex;align-items:center;min-height:clamp(560px,44.44vw,820px);padding-block:68px}
 .intro{width:48%}
 .location{gap:12px;color:var(--mint);font-size:14px}
@@ -92,13 +104,17 @@ footer{background:#0f1122;padding-bottom:max(24px,env(safe-area-inset-bottom))}
 .credits{border-top:1px solid var(--line);padding-top:20px;flex-wrap:wrap;gap:16px;font-size:12px}
 .credits span a{display:inline;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .credits span a:hover{color:var(--mint)}
+@media(min-width:1051px) and (max-width:1250px){
+  .desk-bot{left:47%}
+}
 @media(max-width:1050px){
   :root{--gap:5vw}
+  .desk-bot{left:53%;width:13vw}
   .intro{width:54%}
   h1{font-size:6vw}
   .intro p{width:85%}
   .scene img{object-position:52% center}
-  .scene:after{background:linear-gradient(90deg,#07091a 18%,#07091aea 40%,transparent 68%)}
+  .desk:after{background:linear-gradient(90deg,#07091a 18%,#07091aea 40%,transparent 68%)}
 }
 @media(max-width:800px){
   :root{--gap:max(22px,6vw)}
@@ -107,9 +123,10 @@ footer{background:#0f1122;padding-bottom:max(24px,env(safe-area-inset-bottom))}
   .brand img{width:28px;height:28px}
   .hero{display:flex;flex-direction:column-reverse}
   .hero .wrap{position:static;min-height:0;padding:48px 0 12px}
-  .scene{position:relative;height:65vw;margin-top:-4vw}
+  .scene{position:relative;height:65vw;margin-top:-8px}
   .scene img{object-position:right}
-  .scene:after{background:linear-gradient(#07091a,transparent 22%)}
+  .desk-bot{left:22%;width:23vw;top:90%}
+  .desk:after{background:linear-gradient(#07091a,transparent 22%)}
   .intro{width:100%}
   .intro p{width:100%;max-width:30em}
   h1{font-size:min(11.5vw,74px);margin:20px 0}
@@ -153,10 +170,10 @@ footer{background:#0f1122;padding-bottom:max(24px,env(safe-area-inset-bottom))}
   *,*:before,*:after{transition:none!important}
   summary:hover img,details[open] img,.primary:hover,.brand:hover img{transform:none}
 }
-@media(prefers-reduced-motion:no-preference){.scene img{transition:transform .55s var(--ease)}}
+@media(prefers-reduced-motion:no-preference){.desk{transition:transform .55s var(--ease)}}
 
 /* Keep the camera still until the last tile lands. */
-.scene canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
+.scene>canvas{position:absolute;z-index:2;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
 figure>a{position:relative}
 .city-mask{position:absolute;inset-block:0;background:var(--night);pointer-events:none;transform-origin:top}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

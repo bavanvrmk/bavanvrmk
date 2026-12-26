@@ -3,6 +3,9 @@ const nav = document.querySelector('nav');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const hero = document.querySelector('.hero');
 const image = document.querySelector('.scene img');
+const desk = document.querySelector('.desk');
+const bot = typeof createDeskBot==='function' && typeof pixelArt==='function'
+  ? createDeskBot(document.querySelector('.desk-bot'),motion) : null;
 const clock = document.querySelector('time');
 const local = new Intl.DateTimeFormat('en-US', {
   timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit'
@@ -59,12 +62,12 @@ for (const project of document.querySelectorAll('details')) {
 // A small amount of camera travel, only while a mouse is over the desk.
 const fine = matchMedia('(hover: hover) and (min-width: 1051px)');
 function resetCamera() {
-  image.style.transform = '';
+  desk.style.transform = '';
 }
 hero.addEventListener('pointermove', event => {
-  if (hero.querySelector('canvas') || !fine.matches || motion.matches || event.pointerType !== 'mouse') return;
+  if (hero.querySelector('.scene > canvas, .desk-bot:disabled') || !fine.matches || motion.matches || event.pointerType !== 'mouse') return;
   const offset = 1 - 2 * event.clientX / innerWidth;
-  image.style.transform = 'scale(1.018) translateX(' + offset * .75 + '%)';
+  desk.style.transform = 'scale(1.018) translateX(' + offset * .75 + '%)';
 });
 hero.addEventListener('pointerleave', resetCamera);
 
@@ -127,6 +130,7 @@ document.addEventListener('keydown', event => {
     layer.replaceChildren();
     art?.canvas.remove();
     art = null;
+    bot?.complete();
     document.querySelectorAll('.city-mask').forEach(el => el.remove());
     document.body.classList.remove('swarm-active');
     skip.hidden = true;
@@ -320,6 +324,7 @@ document.addEventListener('keydown', event => {
   }
   function eligible(job) {
     if (job.done || job.assigned) return false;
+    if (job.kind==='bot' && art?.remaining) return false;
     if (job.kind==='paint' && (!art.ready || !job.cells)) return false;
     const r = job.rect;
     return r.top < scrollY+innerHeight-30 && r.top+r.height > scrollY;
@@ -344,6 +349,7 @@ document.addEventListener('keydown', event => {
     addJob($('.location'),'box',780);
     document.querySelectorAll('.intro a').forEach(text);
     jobs.push(...later);
+    if (bot) jobs.push(...bot.begin());
     document.querySelectorAll('h2,summary h3,summary .mono,.bio p,.heading a,.credits,summary img,figcaption')
       .forEach(el => el.matches('img,figcaption') ? addJob(el,'box',820) : text(el));
     const city = $('figure > a');
@@ -375,7 +381,7 @@ document.addEventListener('keydown', event => {
     job.begin = clock+job.travel;
     job.fromX = agent.x;
     job.fromY = agent.y;
-    agent.cursor.classList.toggle('paint',job.kind==='paint');
+    agent.cursor.classList.toggle('paint',job.kind==='paint' || job.kind==='bot');
     if (job.kind==='text') {
       prepareText(job);
       measuring = true;
@@ -445,7 +451,9 @@ document.addEventListener('keydown', event => {
       const p = clamp((clock-job.begin)/job.duration);
       const r = {...job.rect,top:job.rect.top-scrollY};
       const painting = job.kind==='paint';
-      const target = painting ? paint(job,agent,p,r) : draw(job,agent,p,r);
+      const tracing = job.kind==='bot';
+      const target = tracing ? bot.trace(job,p,r) :
+        painting ? paint(job,agent,p,r) : draw(job,agent,p,r);
       // Approach along a shallow arc, then track the actual brush tip.
       const flight = smooth(clamp(1+(clock-job.begin)/job.travel));
       if (flight<1) {
@@ -453,7 +461,7 @@ document.addEventListener('keydown', event => {
         const bend = 4*flight*(1-flight)*job.bend/Math.max(1,Math.hypot(dx,dy));
         agent.x = job.fromX+dx*flight-dy*bend;
         agent.y = job.fromY+dy*flight+dx*bend;
-      } else if (painting) {
+      } else if (painting || tracing) {
         agent.x = target.x;
         agent.y = target.y;
       } else {
@@ -468,6 +476,7 @@ document.addEventListener('keydown', event => {
         if (painting && --art.remaining===0) art.canvas.remove();
         if (job.kind==='skyline') job.el.style.visibility='hidden';
         job.done = true;
+        if (tracing && !jobs.some(j=>j.kind==='bot' && !j.done)) bot.complete(true);
         completed++;
         agent.job = null;
         cursor.style.opacity = '0';
@@ -512,7 +521,8 @@ document.addEventListener('keydown', event => {
       const partial = active.reduce((sum,{job})=>sum+clamp((clock-job.begin)/job.duration),0);
       progress((completed+partial)/jobs.length);
       if (clock>=intro) {
-        announce(active.some(a=>a.job.kind==='paint')?'Painting workbench':
+        announce(active.some(a=>a.job.kind==='bot')?'Drawing desk bot':
+          active.some(a=>a.job.kind==='paint')?'Painting workbench':
           active.some(a=>a.job.kind==='skyline')?'Building skyline':
           active.length?'Building page':tour?'Touring page':'Scroll to build');
         if (tour && !active.length) {

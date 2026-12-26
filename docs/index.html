@@ -10,8 +10,10 @@
   <meta property="og:image" content="https://bavanvrmk.github.io/bavanvrmk/lab.webp">
   <link rel="icon" href="favicon.svg">
   <link rel="preload" href="space.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=10">
-  <script src="swarm.js?v=10" defer></script>
+  <link rel="stylesheet" href="style.css?v=11">
+  <script src="pixel-art.js?v=11" defer></script>
+  <script src="desk-bot.js?v=11" defer></script>
+  <script src="swarm.js?v=11" defer></script>
 </head>
 <body id="top">
   <a href="#main" class="skip">Skip to content</a>
@@ -28,7 +30,12 @@
   <main id="main">
     <section class="hero" aria-labelledby="intro">
       <div class="scene">
-        <img src="lab.webp" alt="Pixel art of a workbench with a terminal, oscilloscope and circuit boards overlooking the hills at dusk" width="1881" height="836" fetchpriority="high">
+        <div class="desk">
+          <img src="lab.webp" alt="Pixel art of a workbench with a terminal, oscilloscope and circuit boards overlooking the hills at dusk" width="1881" height="836" fetchpriority="high">
+          <button class="desk-bot" aria-label="Say hello to the desk bot" hidden>
+            <canvas width="64" height="52" aria-hidden="true"></canvas>
+          </button>
+        </div>
       </div>
       <div class="wrap">
         <div class="intro">
