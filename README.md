@@ -1,4 +1,9 @@
-![Bavan Vijaya Raja M K — I build the tools I wish existed.](./assets/banner.svg)
+<a href="https://bavanvrmk.github.io/bavanvrmk/">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/bavanvrmk/bavanvrmk/main/assets/workbench.png">
+    <img src="./assets/workbench.gif" width="100%" alt="Bavan Vijaya Raja M K — I build the tools I wish existed. A little pixel bot waves from my workbench at sunset.">
+  </picture>
+</a>
 
 <div align="center">
 
