@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="310" viewBox="0 0 1120 310" role="img" aria-labelledby="title">
-<title id="title">542 contributions in the last year through 2026-12-25. Each tower represents one week.</title>
+<title id="title">551 contributions in the last year through 2026-12-26. Each tower represents one week.</title>
 <defs>
   <linearGradient id="sky" x2="0" y2="1">
     <stop stop-color="#0c0c25"/><stop offset=".75" stop-color="#372063"/><stop offset="1" stop-color="#b33790"/>
@@ -15,8 +15,8 @@
 <path fill="url(#stars)" d="M0 85h1120v171H0z"/>
 <path fill="#100e29" d="M0 255h1120v55H0z"/>
 <g font-family="Consolas,monospace" fill="#dfd5ff" font-size="17">
-<text x="32" y="51" fill="#72fce3" font-size="28" font-weight="bold">542 contributions</text>
-<text x="1087" y="49" text-anchor="end">Last year · through 25 Dec 2026</text>
+<text x="32" y="51" fill="#72fce3" font-size="28" font-weight="bold">551 contributions</text>
+<text x="1087" y="49" text-anchor="end">Last year · through 26 Dec 2026</text>
 <text x="30" y="289">Dec 21</text>
 <path d="M30 254h16" stroke="#ba83ed" stroke-width="2"/>
 <path d="M50 254h16" stroke="#ba83ed" stroke-width="2"/>
@@ -142,8 +142,8 @@
 <rect x="1050" y="85" width="16" height="170" fill="url(#tower)"/>
 <path d="M1050 85h16" stroke="#72fce3" stroke-width="3"/>
 <path fill="#72fce3" d="M1053 90h2v3h-2zM1057 90h2v3h-2zM1061 90h2v3h-2zM1057 97h2v3h-2zM1061 97h2v3h-2zM1053 104h2v3h-2zM1053 111h2v3h-2zM1057 111h2v3h-2zM1061 111h2v3h-2zM1061 118h2v3h-2zM1053 125h2v3h-2zM1057 125h2v3h-2zM1053 132h2v3h-2zM1057 132h2v3h-2zM1061 132h2v3h-2zM1053 146h2v3h-2zM1057 146h2v3h-2zM1061 146h2v3h-2zM1053 153h2v3h-2zM1057 153h2v3h-2zM1061 153h2v3h-2zM1053 167h2v3h-2zM1057 167h2v3h-2zM1061 167h2v3h-2zM1057 174h2v3h-2zM1061 174h2v3h-2zM1053 181h2v3h-2zM1053 188h2v3h-2zM1057 188h2v3h-2zM1061 188h2v3h-2zM1061 195h2v3h-2zM1053 202h2v3h-2zM1057 202h2v3h-2zM1053 209h2v3h-2zM1057 209h2v3h-2zM1061 209h2v3h-2zM1053 223h2v3h-2zM1057 223h2v3h-2zM1061 223h2v3h-2zM1053 230h2v3h-2zM1057 230h2v3h-2zM1061 230h2v3h-2zM1053 244h2v3h-2zM1057 244h2v3h-2zM1061 244h2v3h-2zM1057 251h2v3h-2zM1061 251h2v3h-2z"/></g>
-<g><title>Week of 2026-12-20: 72</title>
-<rect x="1070" y="134" width="16" height="121" fill="url(#tower)"/>
-<path d="M1070 134h16" stroke="#ff83c6" stroke-width="3"/>
-<path fill="#ff83c6" d="M1081 139h2v3h-2zM1073 146h2v3h-2zM1077 146h2v3h-2zM1073 153h2v3h-2zM1077 153h2v3h-2zM1081 153h2v3h-2zM1073 167h2v3h-2zM1077 167h2v3h-2zM1081 167h2v3h-2zM1073 174h2v3h-2zM1077 174h2v3h-2zM1081 174h2v3h-2zM1073 188h2v3h-2zM1077 188h2v3h-2zM1081 188h2v3h-2zM1077 195h2v3h-2zM1081 195h2v3h-2zM1073 202h2v3h-2zM1073 209h2v3h-2zM1077 209h2v3h-2zM1081 209h2v3h-2zM1081 216h2v3h-2zM1073 223h2v3h-2zM1077 223h2v3h-2zM1073 230h2v3h-2zM1077 230h2v3h-2zM1081 230h2v3h-2zM1073 244h2v3h-2zM1077 244h2v3h-2zM1081 244h2v3h-2zM1073 251h2v3h-2zM1077 251h2v3h-2zM1081 251h2v3h-2z"/></g>
+<g><title>Week of 2026-12-20: 81</title>
+<rect x="1070" y="126" width="16" height="129" fill="url(#tower)"/>
+<path d="M1070 126h16" stroke="#ff83c6" stroke-width="3"/>
+<path fill="#ff83c6" d="M1073 131h2v3h-2zM1077 131h2v3h-2zM1081 131h2v3h-2zM1073 145h2v3h-2zM1077 145h2v3h-2zM1081 145h2v3h-2zM1073 152h2v3h-2zM1077 152h2v3h-2zM1081 152h2v3h-2zM1073 166h2v3h-2zM1077 166h2v3h-2zM1081 166h2v3h-2zM1077 173h2v3h-2zM1081 173h2v3h-2zM1073 180h2v3h-2zM1073 187h2v3h-2zM1077 187h2v3h-2zM1081 187h2v3h-2zM1081 194h2v3h-2zM1073 201h2v3h-2zM1077 201h2v3h-2zM1073 208h2v3h-2zM1077 208h2v3h-2zM1081 208h2v3h-2zM1073 222h2v3h-2zM1077 222h2v3h-2zM1081 222h2v3h-2zM1073 229h2v3h-2zM1077 229h2v3h-2zM1081 229h2v3h-2zM1073 243h2v3h-2zM1077 243h2v3h-2zM1081 243h2v3h-2zM1077 250h2v3h-2zM1081 250h2v3h-2z"/></g>
 </g></svg>
