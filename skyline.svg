@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="310" viewBox="0 0 1120 310" role="img" aria-labelledby="title">
-<title id="title">551 contributions in the last year through 2026-12-26. Each tower represents one week.</title>
+<title id="title">687 contributions in the last year through 2026-12-27. Each tower represents one week.</title>
 <defs>
   <linearGradient id="sky" x2="0" y2="1">
     <stop stop-color="#0c0c25"/><stop offset=".75" stop-color="#372063"/><stop offset="1" stop-color="#b33790"/>
@@ -15,9 +15,9 @@
 <path fill="url(#stars)" d="M0 85h1120v171H0z"/>
 <path fill="#100e29" d="M0 255h1120v55H0z"/>
 <g font-family="Consolas,monospace" fill="#dfd5ff" font-size="17">
-<text x="32" y="51" fill="#72fce3" font-size="28" font-weight="bold">551 contributions</text>
-<text x="1087" y="49" text-anchor="end">Last year · through 26 Dec 2026</text>
-<text x="30" y="289">Dec 21</text>
+<text x="32" y="51" fill="#72fce3" font-size="28" font-weight="bold">687 contributions</text>
+<text x="1087" y="49" text-anchor="end">Last year · through 27 Dec 2026</text>
+<text x="30" y="289">Dec 28</text>
 <path d="M30 254h16" stroke="#ba83ed" stroke-width="2"/>
 <path d="M50 254h16" stroke="#ba83ed" stroke-width="2"/>
 <path d="M70 254h16" stroke="#ba83ed" stroke-width="2"/>
@@ -26,7 +26,7 @@
 <path d="M130 254h16" stroke="#ba83ed" stroke-width="2"/>
 <path d="M150 254h16" stroke="#ba83ed" stroke-width="2"/>
 <path d="M170 254h16" stroke="#ba83ed" stroke-width="2"/>
-<text x="190" y="289">Feb 15</text>
+<text x="190" y="289">Feb 22</text>
 <path d="M190 254h16" stroke="#ba83ed" stroke-width="2"/>
 <path d="M210 254h16" stroke="#ba83ed" stroke-width="2"/>
 <path d="M230 254h16" stroke="#ba83ed" stroke-width="2"/>
@@ -35,115 +35,118 @@
 <path d="M290 254h16" stroke="#ba83ed" stroke-width="2"/>
 <path d="M310 254h16" stroke="#ba83ed" stroke-width="2"/>
 <path d="M330 254h16" stroke="#ba83ed" stroke-width="2"/>
-<text x="350" y="289">Apr 12</text>
-<path d="M350 254h16" stroke="#ba83ed" stroke-width="2"/>
+<text x="350" y="289">Apr 19</text>
 <g><title>Week of 2026-04-19: 3</title>
-<rect x="370" y="230" width="16" height="25" fill="url(#tower)"/>
-<path d="M370 230h16" stroke="#ff83c6" stroke-width="3"/>
-<path fill="#ff83c6" d="M373 235h2v3h-2zM377 235h2v3h-2zM381 235h2v3h-2zM373 242h2v3h-2zM377 242h2v3h-2zM381 242h2v3h-2z"/></g>
+<rect x="350" y="230" width="16" height="25" fill="url(#tower)"/>
+<path d="M350 230h16" stroke="#ff83c6" stroke-width="3"/>
+<path fill="#ff83c6" d="M353 235h2v3h-2zM357 235h2v3h-2zM361 235h2v3h-2zM357 242h2v3h-2zM361 242h2v3h-2zM353 249h2v3h-2z"/></g>
+<path d="M370 254h16" stroke="#ba83ed" stroke-width="2"/>
 <path d="M390 254h16" stroke="#ba83ed" stroke-width="2"/>
 <path d="M410 254h16" stroke="#ba83ed" stroke-width="2"/>
 <path d="M430 254h16" stroke="#ba83ed" stroke-width="2"/>
 <path d="M450 254h16" stroke="#ba83ed" stroke-width="2"/>
 <path d="M470 254h16" stroke="#ba83ed" stroke-width="2"/>
 <path d="M490 254h16" stroke="#ba83ed" stroke-width="2"/>
-<text x="510" y="289">Jun 07</text>
+<text x="510" y="289">Jun 14</text>
 <path d="M510 254h16" stroke="#ba83ed" stroke-width="2"/>
-<path d="M530 254h16" stroke="#ba83ed" stroke-width="2"/>
 <g><title>Week of 2026-06-21: 17</title>
-<rect x="550" y="196" width="16" height="59" fill="url(#tower)"/>
-<path d="M550 196h16" stroke="#ff83c6" stroke-width="3"/>
-<path fill="#ff83c6" d="M553 201h2v3h-2zM557 201h2v3h-2zM561 201h2v3h-2zM553 215h2v3h-2zM557 215h2v3h-2zM561 215h2v3h-2zM553 222h2v3h-2zM557 222h2v3h-2zM561 222h2v3h-2zM553 236h2v3h-2zM557 236h2v3h-2zM561 236h2v3h-2zM557 243h2v3h-2zM561 243h2v3h-2zM553 250h2v3h-2z"/></g>
+<rect x="530" y="196" width="16" height="59" fill="url(#tower)"/>
+<path d="M530 196h16" stroke="#ff83c6" stroke-width="3"/>
+<path fill="#ff83c6" d="M533 201h2v3h-2zM537 201h2v3h-2zM541 201h2v3h-2zM533 215h2v3h-2zM537 215h2v3h-2zM541 215h2v3h-2zM537 222h2v3h-2zM541 222h2v3h-2zM533 229h2v3h-2zM533 236h2v3h-2zM537 236h2v3h-2zM541 236h2v3h-2zM541 243h2v3h-2zM533 250h2v3h-2zM537 250h2v3h-2z"/></g>
 <g><title>Week of 2026-06-28: 8</title>
-<rect x="570" y="215" width="16" height="40" fill="url(#tower)"/>
-<path d="M570 215h16" stroke="#ff83c6" stroke-width="3"/>
-<path fill="#ff83c6" d="M577 220h2v3h-2zM581 220h2v3h-2zM573 227h2v3h-2zM573 234h2v3h-2zM577 234h2v3h-2zM581 234h2v3h-2zM581 241h2v3h-2zM573 248h2v3h-2zM577 248h2v3h-2z"/></g>
+<rect x="550" y="215" width="16" height="40" fill="url(#tower)"/>
+<path d="M550 215h16" stroke="#ff83c6" stroke-width="3"/>
+<path fill="#ff83c6" d="M561 220h2v3h-2zM553 227h2v3h-2zM557 227h2v3h-2zM553 234h2v3h-2zM557 234h2v3h-2zM561 234h2v3h-2zM553 248h2v3h-2zM557 248h2v3h-2zM561 248h2v3h-2z"/></g>
+<path d="M570 254h16" stroke="#ba83ed" stroke-width="2"/>
 <path d="M590 254h16" stroke="#ba83ed" stroke-width="2"/>
-<path d="M610 254h16" stroke="#ba83ed" stroke-width="2"/>
 <g><title>Week of 2026-07-19: 2</title>
-<rect x="630" y="235" width="16" height="20" fill="url(#tower)"/>
-<path d="M630 235h16" stroke="#ff83c6" stroke-width="3"/>
-<path fill="#ff83c6" d="M633 240h2v3h-2zM637 240h2v3h-2zM641 240h2v3h-2z"/></g>
-<path d="M650 254h16" stroke="#ba83ed" stroke-width="2"/>
-<text x="670" y="289">Aug 02</text>
+<rect x="610" y="235" width="16" height="20" fill="url(#tower)"/>
+<path d="M610 235h16" stroke="#ff83c6" stroke-width="3"/>
+<path fill="#ff83c6" d="M617 240h2v3h-2zM621 240h2v3h-2zM613 247h2v3h-2z"/></g>
+<path d="M630 254h16" stroke="#ba83ed" stroke-width="2"/>
 <g><title>Week of 2026-08-02: 5</title>
-<rect x="670" y="223" width="16" height="32" fill="url(#tower)"/>
-<path d="M670 223h16" stroke="#ff83c6" stroke-width="3"/>
-<path fill="#ff83c6" d="M673 228h2v3h-2zM677 228h2v3h-2zM681 228h2v3h-2zM673 242h2v3h-2zM677 242h2v3h-2zM681 242h2v3h-2zM673 249h2v3h-2zM677 249h2v3h-2zM681 249h2v3h-2z"/></g>
+<rect x="650" y="223" width="16" height="32" fill="url(#tower)"/>
+<path d="M650 223h16" stroke="#ff83c6" stroke-width="3"/>
+<path fill="#ff83c6" d="M653 228h2v3h-2zM657 228h2v3h-2zM661 228h2v3h-2zM653 242h2v3h-2zM657 242h2v3h-2zM661 242h2v3h-2zM657 249h2v3h-2zM661 249h2v3h-2z"/></g>
+<text x="670" y="289">Aug 09</text>
 <g><title>Week of 2026-08-09: 1</title>
+<rect x="670" y="241" width="16" height="14" fill="url(#tower)"/>
+<path d="M670 241h16" stroke="#ff83c6" stroke-width="3"/>
+<path fill="#ff83c6" d=""/></g>
+<g><title>Week of 2026-08-16: 1</title>
 <rect x="690" y="241" width="16" height="14" fill="url(#tower)"/>
 <path d="M690 241h16" stroke="#ff83c6" stroke-width="3"/>
 <path fill="#ff83c6" d="M701 246h2v3h-2z"/></g>
-<g><title>Week of 2026-08-16: 1</title>
-<rect x="710" y="241" width="16" height="14" fill="url(#tower)"/>
-<path d="M710 241h16" stroke="#ff83c6" stroke-width="3"/>
-<path fill="#ff83c6" d="M717 246h2v3h-2zM721 246h2v3h-2z"/></g>
 <g><title>Week of 2026-08-23: 22</title>
-<rect x="730" y="188" width="16" height="67" fill="url(#tower)"/>
-<path d="M730 188h16" stroke="#ff83c6" stroke-width="3"/>
-<path fill="#ff83c6" d="M733 193h2v3h-2zM737 193h2v3h-2zM741 193h2v3h-2zM741 200h2v3h-2zM733 207h2v3h-2zM737 207h2v3h-2zM733 214h2v3h-2zM737 214h2v3h-2zM741 214h2v3h-2zM733 228h2v3h-2zM737 228h2v3h-2zM741 228h2v3h-2zM733 235h2v3h-2zM737 235h2v3h-2zM741 235h2v3h-2zM733 249h2v3h-2zM737 249h2v3h-2zM741 249h2v3h-2z"/></g>
+<rect x="710" y="188" width="16" height="67" fill="url(#tower)"/>
+<path d="M710 188h16" stroke="#ff83c6" stroke-width="3"/>
+<path fill="#ff83c6" d="M713 193h2v3h-2zM717 193h2v3h-2zM721 193h2v3h-2zM713 207h2v3h-2zM717 207h2v3h-2zM721 207h2v3h-2zM713 214h2v3h-2zM717 214h2v3h-2zM721 214h2v3h-2zM713 228h2v3h-2zM717 228h2v3h-2zM721 228h2v3h-2zM717 235h2v3h-2zM721 235h2v3h-2zM713 242h2v3h-2zM713 249h2v3h-2zM717 249h2v3h-2zM721 249h2v3h-2z"/></g>
 <g><title>Week of 2026-08-30: 19</title>
-<rect x="750" y="193" width="16" height="62" fill="url(#tower)"/>
-<path d="M750 193h16" stroke="#ff83c6" stroke-width="3"/>
-<path fill="#ff83c6" d="M753 205h2v3h-2zM757 205h2v3h-2zM761 205h2v3h-2zM753 212h2v3h-2zM757 212h2v3h-2zM761 212h2v3h-2zM753 226h2v3h-2zM757 226h2v3h-2zM761 226h2v3h-2zM757 233h2v3h-2zM761 233h2v3h-2zM753 240h2v3h-2zM753 247h2v3h-2zM757 247h2v3h-2zM761 247h2v3h-2z"/></g>
+<rect x="730" y="193" width="16" height="62" fill="url(#tower)"/>
+<path d="M730 193h16" stroke="#ff83c6" stroke-width="3"/>
+<path fill="#ff83c6" d="M733 205h2v3h-2zM737 205h2v3h-2zM741 205h2v3h-2zM737 212h2v3h-2zM741 212h2v3h-2zM733 219h2v3h-2zM733 226h2v3h-2zM737 226h2v3h-2zM741 226h2v3h-2zM741 233h2v3h-2zM733 240h2v3h-2zM737 240h2v3h-2zM733 247h2v3h-2zM737 247h2v3h-2zM741 247h2v3h-2z"/></g>
 <g><title>Week of 2026-09-06: 12</title>
-<rect x="770" y="205" width="16" height="50" fill="url(#tower)"/>
-<path d="M770 205h16" stroke="#ff83c6" stroke-width="3"/>
-<path fill="#ff83c6" d="M777 210h2v3h-2zM781 210h2v3h-2zM773 217h2v3h-2zM773 224h2v3h-2zM777 224h2v3h-2zM781 224h2v3h-2zM781 231h2v3h-2zM773 238h2v3h-2zM777 238h2v3h-2zM773 245h2v3h-2zM777 245h2v3h-2zM781 245h2v3h-2z"/></g>
+<rect x="750" y="205" width="16" height="50" fill="url(#tower)"/>
+<path d="M750 205h16" stroke="#ff83c6" stroke-width="3"/>
+<path fill="#ff83c6" d="M761 210h2v3h-2zM753 217h2v3h-2zM757 217h2v3h-2zM753 224h2v3h-2zM757 224h2v3h-2zM761 224h2v3h-2zM753 238h2v3h-2zM757 238h2v3h-2zM761 238h2v3h-2zM753 245h2v3h-2zM757 245h2v3h-2zM761 245h2v3h-2z"/></g>
 <g><title>Week of 2026-09-13: 20</title>
-<rect x="790" y="191" width="16" height="64" fill="url(#tower)"/>
-<path d="M790 191h16" stroke="#ff83c6" stroke-width="3"/>
-<path fill="#ff83c6" d="M793 203h2v3h-2zM797 203h2v3h-2zM801 203h2v3h-2zM793 210h2v3h-2zM797 210h2v3h-2zM801 210h2v3h-2zM793 224h2v3h-2zM797 224h2v3h-2zM801 224h2v3h-2zM797 231h2v3h-2zM801 231h2v3h-2zM793 238h2v3h-2zM793 245h2v3h-2zM797 245h2v3h-2zM801 245h2v3h-2z"/></g>
+<rect x="770" y="191" width="16" height="64" fill="url(#tower)"/>
+<path d="M770 191h16" stroke="#ff83c6" stroke-width="3"/>
+<path fill="#ff83c6" d="M773 203h2v3h-2zM777 203h2v3h-2zM781 203h2v3h-2zM777 210h2v3h-2zM781 210h2v3h-2zM773 217h2v3h-2zM773 224h2v3h-2zM777 224h2v3h-2zM781 224h2v3h-2zM781 231h2v3h-2zM773 238h2v3h-2zM777 238h2v3h-2zM773 245h2v3h-2zM777 245h2v3h-2zM781 245h2v3h-2z"/></g>
 <g><title>Week of 2026-09-20: 11</title>
-<rect x="810" y="208" width="16" height="47" fill="url(#tower)"/>
-<path d="M810 208h16" stroke="#ff83c6" stroke-width="3"/>
-<path fill="#ff83c6" d="M813 213h2v3h-2zM817 213h2v3h-2zM821 213h2v3h-2zM813 220h2v3h-2zM817 220h2v3h-2zM821 220h2v3h-2zM813 234h2v3h-2zM817 234h2v3h-2zM821 234h2v3h-2zM817 241h2v3h-2zM821 241h2v3h-2zM813 248h2v3h-2z"/></g>
-<text x="830" y="289">Sep 27</text>
-<path d="M830 254h16" stroke="#ba83ed" stroke-width="2"/>
+<rect x="790" y="208" width="16" height="47" fill="url(#tower)"/>
+<path d="M790 208h16" stroke="#ff83c6" stroke-width="3"/>
+<path fill="#ff83c6" d="M793 213h2v3h-2zM797 213h2v3h-2zM801 213h2v3h-2zM797 220h2v3h-2zM801 220h2v3h-2zM793 227h2v3h-2zM793 234h2v3h-2zM797 234h2v3h-2zM801 234h2v3h-2zM801 241h2v3h-2zM793 248h2v3h-2zM797 248h2v3h-2z"/></g>
+<path d="M810 254h16" stroke="#ba83ed" stroke-width="2"/>
+<text x="830" y="289">Oct 04</text>
 <g><title>Week of 2026-10-04: 3</title>
-<rect x="850" y="230" width="16" height="25" fill="url(#tower)"/>
-<path d="M850 230h16" stroke="#ff83c6" stroke-width="3"/>
-<path fill="#ff83c6" d="M853 235h2v3h-2zM853 242h2v3h-2zM857 242h2v3h-2zM861 242h2v3h-2zM861 249h2v3h-2z"/></g>
+<rect x="830" y="230" width="16" height="25" fill="url(#tower)"/>
+<path d="M830 230h16" stroke="#ff83c6" stroke-width="3"/>
+<path fill="#ff83c6" d="M833 235h2v3h-2zM837 235h2v3h-2zM833 242h2v3h-2zM837 242h2v3h-2zM841 242h2v3h-2z"/></g>
 <g><title>Week of 2026-10-11: 9</title>
-<rect x="870" y="212" width="16" height="43" fill="url(#tower)"/>
-<path d="M870 212h16" stroke="#ff83c6" stroke-width="3"/>
-<path fill="#ff83c6" d="M873 217h2v3h-2zM877 217h2v3h-2zM881 217h2v3h-2zM873 231h2v3h-2zM877 231h2v3h-2zM881 231h2v3h-2zM877 238h2v3h-2zM881 238h2v3h-2zM873 245h2v3h-2z"/></g>
+<rect x="850" y="212" width="16" height="43" fill="url(#tower)"/>
+<path d="M850 212h16" stroke="#ff83c6" stroke-width="3"/>
+<path fill="#ff83c6" d="M857 217h2v3h-2zM861 217h2v3h-2zM853 224h2v3h-2zM853 231h2v3h-2zM857 231h2v3h-2zM861 231h2v3h-2zM861 238h2v3h-2zM853 245h2v3h-2zM857 245h2v3h-2z"/></g>
 <g><title>Week of 2026-10-18: 4</title>
-<rect x="890" y="226" width="16" height="29" fill="url(#tower)"/>
-<path d="M890 226h16" stroke="#ff83c6" stroke-width="3"/>
-<path fill="#ff83c6" d="M893 231h2v3h-2zM897 231h2v3h-2zM901 231h2v3h-2zM893 238h2v3h-2zM897 238h2v3h-2zM901 238h2v3h-2z"/></g>
+<rect x="870" y="226" width="16" height="29" fill="url(#tower)"/>
+<path d="M870 226h16" stroke="#ff83c6" stroke-width="3"/>
+<path fill="#ff83c6" d="M873 231h2v3h-2zM877 231h2v3h-2zM881 231h2v3h-2zM877 238h2v3h-2zM881 238h2v3h-2zM873 245h2v3h-2z"/></g>
 <g><title>Week of 2026-10-25: 5</title>
-<rect x="910" y="223" width="16" height="32" fill="url(#tower)"/>
-<path d="M910 223h16" stroke="#ff83c6" stroke-width="3"/>
-<path fill="#ff83c6" d="M913 228h2v3h-2zM917 228h2v3h-2zM921 228h2v3h-2zM921 235h2v3h-2zM913 242h2v3h-2zM917 242h2v3h-2zM913 249h2v3h-2zM917 249h2v3h-2zM921 249h2v3h-2z"/></g>
+<rect x="890" y="223" width="16" height="32" fill="url(#tower)"/>
+<path d="M890 223h16" stroke="#ff83c6" stroke-width="3"/>
+<path fill="#ff83c6" d="M893 228h2v3h-2zM897 228h2v3h-2zM901 228h2v3h-2zM893 242h2v3h-2zM897 242h2v3h-2zM901 242h2v3h-2zM893 249h2v3h-2zM897 249h2v3h-2zM901 249h2v3h-2z"/></g>
 <g><title>Week of 2026-11-01: 8</title>
-<rect x="930" y="215" width="16" height="40" fill="url(#tower)"/>
-<path d="M930 215h16" stroke="#ff83c6" stroke-width="3"/>
-<path fill="#ff83c6" d="M933 220h2v3h-2zM933 227h2v3h-2zM937 227h2v3h-2zM941 227h2v3h-2zM941 234h2v3h-2zM933 241h2v3h-2zM937 241h2v3h-2zM933 248h2v3h-2zM937 248h2v3h-2zM941 248h2v3h-2z"/></g>
+<rect x="910" y="215" width="16" height="40" fill="url(#tower)"/>
+<path d="M910 215h16" stroke="#ff83c6" stroke-width="3"/>
+<path fill="#ff83c6" d="M913 220h2v3h-2zM917 220h2v3h-2zM913 227h2v3h-2zM917 227h2v3h-2zM921 227h2v3h-2zM913 241h2v3h-2zM917 241h2v3h-2zM921 241h2v3h-2zM913 248h2v3h-2zM917 248h2v3h-2zM921 248h2v3h-2z"/></g>
 <g><title>Week of 2026-11-08: 4</title>
-<rect x="950" y="226" width="16" height="29" fill="url(#tower)"/>
-<path d="M950 226h16" stroke="#ff83c6" stroke-width="3"/>
-<path fill="#ff83c6" d="M953 238h2v3h-2zM957 238h2v3h-2zM961 238h2v3h-2zM957 245h2v3h-2zM961 245h2v3h-2z"/></g>
-<path d="M970 254h16" stroke="#ba83ed" stroke-width="2"/>
-<text x="990" y="289">Nov 22</text>
+<rect x="930" y="226" width="16" height="29" fill="url(#tower)"/>
+<path d="M930 226h16" stroke="#ff83c6" stroke-width="3"/>
+<path fill="#ff83c6" d="M933 231h2v3h-2zM933 238h2v3h-2zM937 238h2v3h-2zM941 238h2v3h-2zM941 245h2v3h-2z"/></g>
+<path d="M950 254h16" stroke="#ba83ed" stroke-width="2"/>
 <g><title>Week of 2026-11-22: 1</title>
-<rect x="990" y="241" width="16" height="14" fill="url(#tower)"/>
-<path d="M990 241h16" stroke="#ff83c6" stroke-width="3"/>
-<path fill="#ff83c6" d="M993 246h2v3h-2zM997 246h2v3h-2zM1001 246h2v3h-2z"/></g>
+<rect x="970" y="241" width="16" height="14" fill="url(#tower)"/>
+<path d="M970 241h16" stroke="#ff83c6" stroke-width="3"/>
+<path fill="#ff83c6" d="M973 246h2v3h-2zM977 246h2v3h-2zM981 246h2v3h-2z"/></g>
+<text x="990" y="289">Nov 29</text>
 <g><title>Week of 2026-11-29: 34</title>
-<rect x="1010" y="172" width="16" height="83" fill="url(#tower)"/>
-<path d="M1010 172h16" stroke="#ff83c6" stroke-width="3"/>
-<path fill="#ff83c6" d="M1013 177h2v3h-2zM1017 177h2v3h-2zM1021 177h2v3h-2zM1013 191h2v3h-2zM1017 191h2v3h-2zM1021 191h2v3h-2zM1017 198h2v3h-2zM1021 198h2v3h-2zM1013 205h2v3h-2zM1013 212h2v3h-2zM1017 212h2v3h-2zM1021 212h2v3h-2zM1021 219h2v3h-2zM1013 226h2v3h-2zM1017 226h2v3h-2zM1013 233h2v3h-2zM1017 233h2v3h-2zM1021 233h2v3h-2zM1013 247h2v3h-2zM1017 247h2v3h-2zM1021 247h2v3h-2z"/></g>
+<rect x="990" y="172" width="16" height="83" fill="url(#tower)"/>
+<path d="M990 172h16" stroke="#ff83c6" stroke-width="3"/>
+<path fill="#ff83c6" d="M997 177h2v3h-2zM1001 177h2v3h-2zM993 184h2v3h-2zM993 191h2v3h-2zM997 191h2v3h-2zM1001 191h2v3h-2zM1001 198h2v3h-2zM993 205h2v3h-2zM997 205h2v3h-2zM993 212h2v3h-2zM997 212h2v3h-2zM1001 212h2v3h-2zM993 226h2v3h-2zM997 226h2v3h-2zM1001 226h2v3h-2zM993 233h2v3h-2zM997 233h2v3h-2zM1001 233h2v3h-2zM993 247h2v3h-2zM997 247h2v3h-2zM1001 247h2v3h-2z"/></g>
 <g><title>Week of 2026-12-06: 140</title>
-<rect x="1030" y="86" width="16" height="169" fill="url(#tower)"/>
-<path d="M1030 86h16" stroke="#ff83c6" stroke-width="3"/>
-<path fill="#ff83c6" d="M1033 91h2v3h-2zM1037 91h2v3h-2zM1041 91h2v3h-2zM1037 98h2v3h-2zM1041 98h2v3h-2zM1033 105h2v3h-2zM1033 112h2v3h-2zM1037 112h2v3h-2zM1041 112h2v3h-2zM1041 119h2v3h-2zM1033 126h2v3h-2zM1037 126h2v3h-2zM1033 133h2v3h-2zM1037 133h2v3h-2zM1041 133h2v3h-2zM1033 147h2v3h-2zM1037 147h2v3h-2zM1041 147h2v3h-2zM1033 154h2v3h-2zM1037 154h2v3h-2zM1041 154h2v3h-2zM1033 168h2v3h-2zM1037 168h2v3h-2zM1041 168h2v3h-2zM1037 175h2v3h-2zM1041 175h2v3h-2zM1033 182h2v3h-2zM1033 189h2v3h-2zM1037 189h2v3h-2zM1041 189h2v3h-2zM1041 196h2v3h-2zM1033 203h2v3h-2zM1037 203h2v3h-2zM1033 210h2v3h-2zM1037 210h2v3h-2zM1041 210h2v3h-2zM1033 224h2v3h-2zM1037 224h2v3h-2zM1041 224h2v3h-2zM1033 231h2v3h-2zM1037 231h2v3h-2zM1041 231h2v3h-2zM1033 245h2v3h-2zM1037 245h2v3h-2zM1041 245h2v3h-2z"/></g>
+<rect x="1010" y="86" width="16" height="169" fill="url(#tower)"/>
+<path d="M1010 86h16" stroke="#ff83c6" stroke-width="3"/>
+<path fill="#ff83c6" d="M1013 91h2v3h-2zM1017 91h2v3h-2zM1021 91h2v3h-2zM1021 98h2v3h-2zM1013 105h2v3h-2zM1017 105h2v3h-2zM1013 112h2v3h-2zM1017 112h2v3h-2zM1021 112h2v3h-2zM1013 126h2v3h-2zM1017 126h2v3h-2zM1021 126h2v3h-2zM1013 133h2v3h-2zM1017 133h2v3h-2zM1021 133h2v3h-2zM1013 147h2v3h-2zM1017 147h2v3h-2zM1021 147h2v3h-2zM1017 154h2v3h-2zM1021 154h2v3h-2zM1013 161h2v3h-2zM1013 168h2v3h-2zM1017 168h2v3h-2zM1021 168h2v3h-2zM1021 175h2v3h-2zM1013 182h2v3h-2zM1017 182h2v3h-2zM1013 189h2v3h-2zM1017 189h2v3h-2zM1021 189h2v3h-2zM1013 203h2v3h-2zM1017 203h2v3h-2zM1021 203h2v3h-2zM1013 210h2v3h-2zM1017 210h2v3h-2zM1021 210h2v3h-2zM1013 224h2v3h-2zM1017 224h2v3h-2zM1021 224h2v3h-2zM1017 231h2v3h-2zM1021 231h2v3h-2zM1013 238h2v3h-2zM1013 245h2v3h-2zM1017 245h2v3h-2zM1021 245h2v3h-2z"/></g>
 <g><title>Week of 2026-12-13: 141</title>
-<rect x="1050" y="85" width="16" height="170" fill="url(#tower)"/>
-<path d="M1050 85h16" stroke="#72fce3" stroke-width="3"/>
-<path fill="#72fce3" d="M1053 90h2v3h-2zM1057 90h2v3h-2zM1061 90h2v3h-2zM1057 97h2v3h-2zM1061 97h2v3h-2zM1053 104h2v3h-2zM1053 111h2v3h-2zM1057 111h2v3h-2zM1061 111h2v3h-2zM1061 118h2v3h-2zM1053 125h2v3h-2zM1057 125h2v3h-2zM1053 132h2v3h-2zM1057 132h2v3h-2zM1061 132h2v3h-2zM1053 146h2v3h-2zM1057 146h2v3h-2zM1061 146h2v3h-2zM1053 153h2v3h-2zM1057 153h2v3h-2zM1061 153h2v3h-2zM1053 167h2v3h-2zM1057 167h2v3h-2zM1061 167h2v3h-2zM1057 174h2v3h-2zM1061 174h2v3h-2zM1053 181h2v3h-2zM1053 188h2v3h-2zM1057 188h2v3h-2zM1061 188h2v3h-2zM1061 195h2v3h-2zM1053 202h2v3h-2zM1057 202h2v3h-2zM1053 209h2v3h-2zM1057 209h2v3h-2zM1061 209h2v3h-2zM1053 223h2v3h-2zM1057 223h2v3h-2zM1061 223h2v3h-2zM1053 230h2v3h-2zM1057 230h2v3h-2zM1061 230h2v3h-2zM1053 244h2v3h-2zM1057 244h2v3h-2zM1061 244h2v3h-2zM1057 251h2v3h-2zM1061 251h2v3h-2z"/></g>
-<g><title>Week of 2026-12-20: 81</title>
-<rect x="1070" y="126" width="16" height="129" fill="url(#tower)"/>
-<path d="M1070 126h16" stroke="#ff83c6" stroke-width="3"/>
-<path fill="#ff83c6" d="M1073 131h2v3h-2zM1077 131h2v3h-2zM1081 131h2v3h-2zM1073 145h2v3h-2zM1077 145h2v3h-2zM1081 145h2v3h-2zM1073 152h2v3h-2zM1077 152h2v3h-2zM1081 152h2v3h-2zM1073 166h2v3h-2zM1077 166h2v3h-2zM1081 166h2v3h-2zM1077 173h2v3h-2zM1081 173h2v3h-2zM1073 180h2v3h-2zM1073 187h2v3h-2zM1077 187h2v3h-2zM1081 187h2v3h-2zM1081 194h2v3h-2zM1073 201h2v3h-2zM1077 201h2v3h-2zM1073 208h2v3h-2zM1077 208h2v3h-2zM1081 208h2v3h-2zM1073 222h2v3h-2zM1077 222h2v3h-2zM1081 222h2v3h-2zM1073 229h2v3h-2zM1077 229h2v3h-2zM1081 229h2v3h-2zM1073 243h2v3h-2zM1077 243h2v3h-2zM1081 243h2v3h-2zM1077 250h2v3h-2zM1081 250h2v3h-2z"/></g>
+<rect x="1030" y="85" width="16" height="170" fill="url(#tower)"/>
+<path d="M1030 85h16" stroke="#72fce3" stroke-width="3"/>
+<path fill="#72fce3" d="M1033 90h2v3h-2zM1037 90h2v3h-2zM1041 90h2v3h-2zM1041 97h2v3h-2zM1033 104h2v3h-2zM1037 104h2v3h-2zM1033 111h2v3h-2zM1037 111h2v3h-2zM1041 111h2v3h-2zM1033 125h2v3h-2zM1037 125h2v3h-2zM1041 125h2v3h-2zM1033 132h2v3h-2zM1037 132h2v3h-2zM1041 132h2v3h-2zM1033 146h2v3h-2zM1037 146h2v3h-2zM1041 146h2v3h-2zM1037 153h2v3h-2zM1041 153h2v3h-2zM1033 160h2v3h-2zM1033 167h2v3h-2zM1037 167h2v3h-2zM1041 167h2v3h-2zM1041 174h2v3h-2zM1033 181h2v3h-2zM1037 181h2v3h-2zM1033 188h2v3h-2zM1037 188h2v3h-2zM1041 188h2v3h-2zM1033 202h2v3h-2zM1037 202h2v3h-2zM1041 202h2v3h-2zM1033 209h2v3h-2zM1037 209h2v3h-2zM1041 209h2v3h-2zM1033 223h2v3h-2zM1037 223h2v3h-2zM1041 223h2v3h-2zM1037 230h2v3h-2zM1041 230h2v3h-2zM1033 237h2v3h-2zM1033 244h2v3h-2zM1037 244h2v3h-2zM1041 244h2v3h-2zM1041 251h2v3h-2z"/></g>
+<g><title>Week of 2026-12-20: 125</title>
+<rect x="1050" y="95" width="16" height="160" fill="url(#tower)"/>
+<path d="M1050 95h16" stroke="#ff83c6" stroke-width="3"/>
+<path fill="#ff83c6" d="M1053 100h2v3h-2zM1057 100h2v3h-2zM1061 100h2v3h-2zM1061 107h2v3h-2zM1053 114h2v3h-2zM1057 114h2v3h-2zM1053 121h2v3h-2zM1057 121h2v3h-2zM1061 121h2v3h-2zM1053 135h2v3h-2zM1057 135h2v3h-2zM1061 135h2v3h-2zM1053 142h2v3h-2zM1057 142h2v3h-2zM1061 142h2v3h-2zM1053 156h2v3h-2zM1057 156h2v3h-2zM1061 156h2v3h-2zM1057 163h2v3h-2zM1061 163h2v3h-2zM1053 170h2v3h-2zM1053 177h2v3h-2zM1057 177h2v3h-2zM1061 177h2v3h-2zM1061 184h2v3h-2zM1053 191h2v3h-2zM1057 191h2v3h-2zM1053 198h2v3h-2zM1057 198h2v3h-2zM1061 198h2v3h-2zM1053 212h2v3h-2zM1057 212h2v3h-2zM1061 212h2v3h-2zM1053 219h2v3h-2zM1057 219h2v3h-2zM1061 219h2v3h-2zM1053 233h2v3h-2zM1057 233h2v3h-2zM1061 233h2v3h-2zM1057 240h2v3h-2zM1061 240h2v3h-2zM1053 247h2v3h-2z"/></g>
+<g><title>Week of 2026-12-27: 92</title>
+<rect x="1070" y="118" width="16" height="137" fill="url(#tower)"/>
+<path d="M1070 118h16" stroke="#ff83c6" stroke-width="3"/>
+<path fill="#ff83c6" d="M1073 123h2v3h-2zM1077 123h2v3h-2zM1081 123h2v3h-2zM1073 130h2v3h-2zM1077 130h2v3h-2zM1081 130h2v3h-2zM1073 144h2v3h-2zM1077 144h2v3h-2zM1081 144h2v3h-2zM1077 151h2v3h-2zM1081 151h2v3h-2zM1073 158h2v3h-2zM1073 165h2v3h-2zM1077 165h2v3h-2zM1081 165h2v3h-2zM1081 172h2v3h-2zM1073 179h2v3h-2zM1077 179h2v3h-2zM1073 186h2v3h-2zM1077 186h2v3h-2zM1081 186h2v3h-2zM1073 200h2v3h-2zM1077 200h2v3h-2zM1081 200h2v3h-2zM1073 207h2v3h-2zM1077 207h2v3h-2zM1081 207h2v3h-2zM1073 221h2v3h-2zM1077 221h2v3h-2zM1081 221h2v3h-2zM1077 228h2v3h-2zM1081 228h2v3h-2zM1073 235h2v3h-2zM1073 242h2v3h-2zM1077 242h2v3h-2zM1081 242h2v3h-2zM1081 249h2v3h-2z"/></g>
 </g></svg>
