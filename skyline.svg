@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="310" viewBox="0 0 1120 310" role="img" aria-labelledby="title">
-<title id="title">718 contributions in the last year through 2026-12-31. Each tower represents one week.</title>
+<title id="title">718 contributions in the last year through 2027-01-01. Each tower represents one week.</title>
 <defs>
   <linearGradient id="sky" x2="0" y2="1">
     <stop stop-color="#0c0c25"/><stop offset=".75" stop-color="#372063"/><stop offset="1" stop-color="#b33790"/>
@@ -16,7 +16,7 @@
 <path fill="#100e29" d="M0 255h1120v55H0z"/>
 <g font-family="Consolas,monospace" fill="#dfd5ff" font-size="17">
 <text x="32" y="51" fill="#72fce3" font-size="28" font-weight="bold">718 contributions</text>
-<text x="1087" y="49" text-anchor="end">Last year · through 31 Dec 2026</text>
+<text x="1087" y="49" text-anchor="end">Last year · through 01 Jan 2027</text>
 <text x="30" y="289">Dec 28</text>
 <path d="M30 254h16" stroke="#ba83ed" stroke-width="2"/>
 <path d="M50 254h16" stroke="#ba83ed" stroke-width="2"/>
