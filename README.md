@@ -1,4 +1,4 @@
-<a href="https://bavanvrmk.github.io/bavanvrmk/">
+<a href="https://bavanvrmk.xyz/">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/bavanvrmk/bavanvrmk/main/assets/workbench.png">
     <img src="./assets/workbench.gif" width="100%" alt="Bavan Vijaya Raja M K — I build the tools I wish existed. A little pixel bot waves from my workbench at sunset.">
@@ -9,7 +9,7 @@
 
 [![Bavan · Computer and Communication Engineering at Amrita](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=1900&pause=1600&color=FF7EDB&background=0A0E0C00&center=true&vCenter=true&width=650&lines=bavan%40cce%3A~%24+whoami;Software+%C2%B7+Applied+AI+%C2%B7+Embedded+systems;Computer+%26+Communication+Engineering+%40+Amrita)](https://github.com/bavanvrmk)
 
-[![Portfolio](https://img.shields.io/badge/PORTFOLIO-FF7EDB?style=flat-square&logo=googlechrome&logoColor=100E29&labelColor=100E29)](https://bavanvrmk.github.io/bavanvrmk/)
+[![Portfolio](https://img.shields.io/badge/PORTFOLIO-FF7EDB?style=flat-square&logo=googlechrome&logoColor=100E29&labelColor=100E29)](https://bavanvrmk.xyz/)
 [![GitHub](https://img.shields.io/badge/GITHUB-8956DE?style=flat-square&logo=github&logoColor=white&labelColor=100E29)](https://github.com/bavanvrmk?tab=repositories)
 [![LinkedIn](https://img.shields.io/badge/LINKEDIN-246c99?style=flat-square)](https://www.linkedin.com/in/bavan-vijaya-raja-m-k-1a9319379/)
 
@@ -112,7 +112,7 @@ Each tower represents a week. Mint marks the busiest week.
 
 <div align="center">
 
-[GitHub](https://github.com/bavanvrmk) · [Portfolio](https://bavanvrmk.github.io/bavanvrmk/) · [LinkedIn](https://www.linkedin.com/in/bavan-vijaya-raja-m-k-1a9319379/) · [All repositories](https://github.com/bavanvrmk?tab=repositories)
+[GitHub](https://github.com/bavanvrmk) · [Portfolio](https://bavanvrmk.xyz/) · [LinkedIn](https://www.linkedin.com/in/bavan-vijaya-raja-m-k-1a9319379/) · [All repositories](https://github.com/bavanvrmk?tab=repositories)
 
 `bavan@cce:~$ exit 0`
 
